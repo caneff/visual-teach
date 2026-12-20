@@ -43,3 +43,8 @@ does) — local fonts render differently and would fail CI. The script self-clea
 `test-results/`/`playwright-report/` first (they can be left root-owned by a
 prior container run and otherwise block the regen with EACCES). Review the diff
 images under `test-results/` before committing to confirm the change is intended.
+
+## End-to-end seam
+
+- **Seam**: `npm run lint && npm test`
+- **Blind to**: rendered pixels (the `visual` CI check diffs Playwright screenshots against `tests/visual-snapshots/` in Docker, not this command), and whether a lesson or audit report built on these components reads well to a learner
