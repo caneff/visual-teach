@@ -1,3 +1,3 @@
 npm run showcase && git add demo/showcase.html
-npx lint-staged
+npx lint-staged --allow-empty
 npm run test
