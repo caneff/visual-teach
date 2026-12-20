@@ -76,3 +76,14 @@ and has driven shipped fixes: `vt-flow`/`th` under RTL (#97, #98), callout tones
 and quiz state under forced-colors (#101), and the `@media print` hardening
 (#100). Robustness/a11y axes — not new components — are where the remaining value
 is.
+
+## Note, 2026-12-15: mermaid is vendored after all
+
+The "Vendored / baked mermaid" bullet above is superseded. Commit 446da48
+(2026-08-12) vendored `mermaid.min.js` for offline `file://` rendering as a
+classic script, so the module-CORS risk named above does not arise.
+`assets/mermaid.js` loads the copy beside it and falls back to the CDN. KaTeX
+is vendored the same way. ADR 0001 (copy assets into each workspace) is what
+requires the copies. A review on 2026-12-15 (caneff/agent-skills#2893) asked
+whether the 4.3 MB of bundles belong in git, and the answer was yes: they take
+about 1.5 MB of the pack, with one version of each file ever committed.
