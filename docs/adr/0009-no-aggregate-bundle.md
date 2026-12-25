@@ -49,7 +49,7 @@ be copied on its own.
 
 `assets/visual-teach.js` and `assets/visual-teach.css` are deleted. Tests import
 the Component and Base files that actually ship. `base.js` carries only the spine
-(theme bridge/toggle, anchors, `init`); its vestigial `announce`/`ensure`/
+(theme toggle, anchors, `init`); its vestigial `announce`/`ensure`/
 `verdict` exports are removed. The repetition of a small `_ensure` across
 Components is deliberate — the price of standalone copyability under file:// —
 not drift to be eliminated.

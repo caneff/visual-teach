@@ -102,15 +102,40 @@ describe("vt-code copy button", () => {
     btn.click();
     await vi.advanceTimersByTimeAsync(0); // let a rejection reach its handler
 
-    expect(btn.getAttribute("aria-label")).toBe("Copy failed");
-    expect(btn.innerHTML).toContain("M18 6");
-    expect(document.querySelector("[aria-live]").textContent).toBe(
-      "Copy failed"
-    );
+    const live = document.querySelector("[aria-live]");
+    expect(live.textContent).toBe("Copy failed");
 
-    vi.advanceTimersByTime(2000);
-    expect(btn.getAttribute("aria-label")).toBe("Copy code");
+    vi.advanceTimersByTime(1999);
+    expect(btn.innerHTML).toContain("M18 6");
+
+    vi.advanceTimersByTime(1);
     expect(btn.innerHTML).toContain("<rect");
+    expect(live.textContent).toBe("");
+  });
+
+  it("announces a copy and restarts the 2s on a second click", async () => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: vi.fn(() => Promise.resolve()) },
+      writable: true,
+      configurable: true,
+    });
+    vi.useFakeTimers();
+
+    setup(`
+      <div class="vt-code">
+        <div class="vt-code-head"><span>f.js</span><button class="vt-code-copy">Copy</button></div>
+        <pre><code>x = 1</code></pre>
+      </div>
+    `);
+
+    const btn = document.querySelector(".vt-code-copy");
+    btn.click();
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(document.querySelector("[aria-live]").textContent).toBe("Copied");
+
+    btn.click();
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(btn.innerHTML).toContain("M20 6");
   });
 });
 

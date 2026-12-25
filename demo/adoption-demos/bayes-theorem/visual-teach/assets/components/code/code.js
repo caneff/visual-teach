@@ -7,13 +7,16 @@
   var FAIL_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 
+  function announce(region, text) {
+    region.textContent = text;
+  }
+
   function wireCopyButton(container) {
     var btn = container.querySelector(".vt-code-copy");
     var pre = container.querySelector("pre");
     btn.innerHTML = COPY_ICON;
     if (!btn.getAttribute("aria-label"))
       btn.setAttribute("aria-label", "Copy code");
-    var label = btn.getAttribute("aria-label");
     var live = document.createElement("span");
     live.setAttribute("aria-live", "polite");
     live.style.cssText =
@@ -21,15 +24,13 @@
     btn.after(live);
 
     var timer;
-    function show(icon, failure) {
+    function show(icon, status) {
       clearTimeout(timer);
       btn.innerHTML = icon;
-      btn.setAttribute("aria-label", failure || label);
-      live.textContent = failure;
+      announce(live, status);
       timer = setTimeout(function () {
         btn.innerHTML = COPY_ICON;
-        btn.setAttribute("aria-label", label);
-        live.textContent = "";
+        announce(live, "");
       }, 2000);
     }
     function failed() {
@@ -40,7 +41,7 @@
       var text = pre.textContent || "";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
-          show(CHECK_ICON, "");
+          show(CHECK_ICON, "Copied");
         }, failed);
       } else {
         failed();
