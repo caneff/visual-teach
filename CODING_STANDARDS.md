@@ -41,9 +41,10 @@ linter can't see. They are not a restatement of general clean-code advice.
    glyph. Visual-only feedback is invisible to assistive tech.
 
 7. **`vt-`-prefix is load-bearing; component JS is self-contained.** Every component
-   class is `vt-`-prefixed — `blockLabel()` in `base.js` identifies a block by
+   class is `vt-`-prefixed — `blockClass()` in `base.js` identifies a block by
    scanning `classList` for its `vt-` class, so the prefix is wiring, not cosmetics.
-   Each component's JS is a self-contained, copyable unit: helpers duplicated across
-   components (e.g. `quiz.js`'s local `_ensure`/`_announce`/`_verdict`) are
-   **intentional** — copyability is the point. Do **not** consolidate them into a
-   shared import; that breaks the component model.
+   Each component's JS is a copyable unit that needs only Base: `ensure` and
+   `register` come from `base.js` through `window.vtBase` (ADR 0009, amended),
+   and a component loaded without it warns and stays inert. Helpers one
+   component owns (e.g. `quiz.js`'s `announce`/`verdict`) stay in that
+   component — do **not** move them into a shared import or a bundle.

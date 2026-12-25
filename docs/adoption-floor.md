@@ -213,6 +213,10 @@ frontmatter's `description` + `when_to_use` were folded into the single
 already byte-identical). The candidate files in `scripts/adoption-candidates/`
 are retained for reproducibility.
 
+**Later (#259):** the description was since narrowed to `/teach` lessons and
+audit reports in `caneff/agent-skills` and ported back, so the live text is no
+longer `floor-composes`. The numbers here are for the text as it was tested.
+
 ### Clean control-vs-treatment re-run on all 6 subjects (floor-composes)
 
 With the contamination removed and `floor-composes` chosen, the original
