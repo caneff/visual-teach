@@ -76,9 +76,9 @@ err toward expressive, not minimal.
 
 A workspace's `./assets/` gets the component library copied in (per **ADR 0001**;
 per-component, not an aggregate bundle — see **ADR 0009**): the Base spine
-(`base/base.css` + `base/base.js`), the `visual-teach.md` catalog, and the
-Components the lessons use. Lessons use documented `vt-*` classes + `data-*`
-attributes; each component's script scans on load and wires its block.
+(`base/base.css` + `base/base.js`), the `visual-teach.md` catalog, and the Components.
+Lessons use documented `vt-*` classes + `data-*` attributes; each component's script
+scans on load and wires its block.
 **Class-convention progressive enhancement** — no framework, build,
 custom-element runtime, or MCP.
 

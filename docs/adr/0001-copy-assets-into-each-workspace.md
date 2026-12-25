@@ -3,9 +3,10 @@
 Status: accepted
 
 A `/teach` workspace (one topic folder like `~/teach/data-studio`) gets its own
-copy of Base (`base/base.css` + `base/base.js`) plus the Components it uses in its
-`./assets/`, linked with relative paths (`../assets/base/base.css`). We chose this over a single
-machine-global install that all workspaces link by absolute path.
+copy of Base (`base/base.css` + `base/base.js`) plus the Components in its
+`./assets/`, linked with relative paths (`../assets/base/base.css`). We chose
+this over a single machine-global install that all workspaces link by absolute
+path.
 
 Why: a lesson is a durable, self-contained artifact that users reread, zip, and
 share — it must keep working when moved, which a relative link to a co-located

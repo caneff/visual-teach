@@ -21,10 +21,12 @@ removes the only remaining reason to keep a Convert section in `SKILL.md`.
 
 Remove the Convert verb entirely. visual-teach is **Compose-only**.
 
-Cold-start seeding rides on Compose auto-seeding, backed by the 5/5 evidence
-in ADR 0010. The filesystem channel (`/teach` reads `./assets/` by its own
-charter) means once the files exist — however they got there — every future
-lesson in the workspace benefits automatically.
+Cold-start seeding rides on Compose auto-seeding, backed by the 5/5 evidence in
+ADR 0010. (ADR 0010 has since made seeding an explicit first step in
+visual-teach's `SKILL.md`; the removal of the Convert verb stands.) The
+filesystem channel (`/teach` reads `./assets/` by its own charter) means once
+the files exist — however they got there — every future lesson in the workspace
+benefits automatically.
 
 No bulk-migration or retrofit verb is needed: there is no programmatic path to
 drive `/teach` anyway (ADR 0010), and the filesystem channel makes a single-pass

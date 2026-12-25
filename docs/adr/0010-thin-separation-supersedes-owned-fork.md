@@ -59,7 +59,9 @@ Two earlier designs were tried and dropped.
   says to read `./assets/` and build from the components already there. A new
   workspace needed one `/visual-teach` to seed those files. Even unseeded, 5 of 5
   fresh workspaces (run with a local `teach-base` proxy, `/teach` minus the
-  invocation flag) copied the assets in and authored with `vt-*` blocks.
+  invocation flag) copied the assets in and authored with `vt-*` blocks (June
+  2026, so `docs/adoption-floor.md` discards it as a measurement: it predates the
+  control fix in `5891660`).
   Dropped (#111) because that reuse was emergent: an owned fork could state the
   seeding rules inside the authoring skill.
 - **Owned fork of `/teach`.** Dropped for the maintenance cost described under

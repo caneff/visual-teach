@@ -36,8 +36,8 @@ merely nicer to have, or content the skill cannot generate in the first place.
 ## Probe against canonical assets, not the per-course bundle
 
 ADR 0001 copies the assets into each workspace, so a course's bundled
-`visual-teach.css` is a snapshot that drifts from the canonical `./assets/` as the
-library is fixed. A probe that loads the **bundled** CSS tests stale code and
+assets are a snapshot that drifts from the canonical `./assets/` as the
+library is fixed. A probe that loads the **bundled** copy tests stale code and
 yields false positives (a narrow-viewport probe "found" a `vt-split` overflow that
 was already fixed in canonical). Point probes at the root `./assets/`.
 
