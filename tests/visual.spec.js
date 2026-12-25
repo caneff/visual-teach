@@ -15,6 +15,8 @@ const PAGES = [
   { name: "diagram", path: "assets/components/diagram/demo.html" },
   { name: "math", path: "assets/components/math/demo.html" },
   { name: "quiz", path: "assets/components/quiz/demo.html" },
+  { name: "reveal", path: "assets/components/reveal/demo.html" },
+  { name: "sandbox", path: "assets/components/sandbox/demo.html" },
   { name: "table", path: "assets/components/table/demo.html" },
   { name: "teacher-box", path: "assets/components/teacher-box/demo.html" },
 ];
