@@ -41,7 +41,7 @@ linter can't see. They are not a restatement of general clean-code advice.
    glyph. Visual-only feedback is invisible to assistive tech.
 
 7. **`vt-`-prefix is load-bearing; component JS is self-contained.** Every component
-   class is `vt-`-prefixed — `blockLabel()` in `base.js` identifies a block by
+   class is `vt-`-prefixed — `blockClass()` in `base.js` identifies a block by
    scanning `classList` for its `vt-` class, so the prefix is wiring, not cosmetics.
    Each component's JS is a copyable unit that needs only Base: `ensure` and
    `register` come from `base.js` through `window.vtBase` (ADR 0009, amended),

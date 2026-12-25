@@ -157,3 +157,30 @@ describe("vtMermaid.toRgb", () => {
     expect(vtm.toRgb(input)).toBe(want);
   });
 });
+
+describe("vtMermaid.init edge-label background", () => {
+  function labelRule(cardColor) {
+    delete document.documentElement.dataset.theme;
+    document.head.innerHTML = "";
+    document.body.innerHTML = '<div class="vt-mermaid">graph TD; A-->B</div>';
+    window.mermaid = { initialize() {}, run() {} };
+    vtm.init(document, {
+      cdn: "https://fake/mermaid.js",
+      getComputedStyle: () => ({ backgroundColor: cardColor }),
+      matchMedia: () => ({ matches: false }),
+    });
+    document.querySelector("script").onload();
+    delete window.mermaid;
+    return document.getElementById("vt-mermaid-style").textContent;
+  }
+
+  it("uses the card colour behind the diagram, as rgb()", () => {
+    expect(labelRule("oklch(0.965889 0.0156127 257.863)")).toContain(
+      "background-color:rgb(237,244,255)"
+    );
+  });
+
+  it("falls back to the paper colour when the card colour is unreadable", () => {
+    expect(labelRule("lab(90 5 5)")).toContain("background-color:#ffffff");
+  });
+});

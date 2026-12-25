@@ -1,8 +1,8 @@
 # visual-teach — component catalog
 
-`visual-teach` ships as a **base + standalone components**. Each component is
-self-contained: its CSS file, optional JS, and a co-located `demo.html` that is
-both the usage doc and the rendering proof.
+`visual-teach` ships as a **base + components**. Each component is its CSS
+file, optional JS, and a co-located `demo.html` that is both the usage doc and
+the rendering proof. Every component needs the Base.
 
 **These blocks are a floor, not a ceiling.** `vt-*` covers the commodity parts.
 Before reaching for the nearest block, ask what interaction actually practices
@@ -16,8 +16,9 @@ not a reason to settle for one.
 ## Linking — base + pick your components
 
 Link the Base spine, then add only the CSS and JS for the components this lesson
-uses. There is no aggregate bundle: each component is self-contained so it can be
-copied on its own.
+uses. There is no aggregate bundle: a component is copied together with the
+Base. Link `base.js` before any component script; a component without it stays
+inert.
 
 ```html
 <link rel="stylesheet" href="../assets/base/base.css" />
@@ -145,7 +146,7 @@ and up-next line are in § Opt-in shell blocks.
 | bpmn        | the lesson explains who-hands-what-to-whom across actors (request lifecycles, auth flows, producer/queue/consumer, CI pipelines, branch-with-consequences) — not for single-actor pipelines (diagram's vt-flow), state machines (mermaid state), or >5 lanes / >12 nodes | [components/bpmn/demo.html](components/bpmn/demo.html)               |
 | math        | equations, formulas, or symbolic notation (KaTeX)                                                                                                                                                                                                                        | [components/math/demo.html](components/math/demo.html)               |
 | sandbox     | the win is to **produce or manipulate** something live — type a regex, enter a value, see an instant result (free-input tester)                                                                                                                                          | [components/sandbox/demo.html](components/sandbox/demo.html)         |
-| teacher-box | the teacher box, an opt-in shell block (§ Opt-in shell blocks)                                                                                                                                                                                                           | [components/teacher-box/demo.html](components/teacher-box/demo.html) |
+| teacher-box | inviting the learner to ask a question; an opt-in shell block (§ Opt-in shell blocks)                                                                                                                                                                                    | [components/teacher-box/demo.html](components/teacher-box/demo.html) |
 
 ## Automatic breakout — wide tables, code, and diagrams
 

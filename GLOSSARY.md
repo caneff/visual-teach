@@ -9,8 +9,7 @@ Glossary for the project. Terms only — no implementation details, no decisions
 (`base.css` + `base.js`) plus a collection of copyable Components that supply
 look and interactive behavior to lessons via conventional CSS classes (compare:
 Bootstrap, not a renderer). There is no aggregate bundle — a lesson links Base
-and only the Components it uses; each Component is self-contained so it can be
-copied on its own. visual-teach does _not_ own a lesson format, a schema, or a
+and only the Components it uses; a Component is copied together with Base. visual-teach does _not_ own a lesson format, a schema, or a
 validator, and it does _not_ reimplement `/teach`'s pedagogy. It is invoked before
 `/teach` to seed per-component assets into the workspace.
 
@@ -29,7 +28,7 @@ control arm for quality A/B comparisons. **Do not edit:** modifying it silently
 invalidates any comparison that uses it as the baseline. See
 `docs/ab-comparison-methodology.md`.
 
-**Component** — A self-contained, copyable CSS/JS unit in the component
+**Component** — A copyable CSS/JS unit, used with Base, in the component
 collection. Each component lives under `skills/visual-teach/assets/components/<name>/` and ships a
 `<name>.css` (required), an optional `<name>.js` (for interactive behavior), and
 a `demo.html` that both documents and renders the component — the
@@ -83,7 +82,7 @@ bake-off. Candidates are **peers**: there is no privileged "control," and the
 currently-shipped wording is just one more candidate. Each lives as a full
 `SKILL.md` under `scripts/adoption-candidates/` and is swapped into the treatment
 arm by the harness `CANDIDATE` env var. The winning candidate is applied to the
-repo `SKILL.md`.
+repo `SKILL.md`; a later edit may move on from it (`docs/adoption-floor.md`).
 
 **Convention** (not "contract") — A documented class + attribute shape for a
 component. Followed for the styling/behavior payoff, not enforced. Deliberately

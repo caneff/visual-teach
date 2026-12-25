@@ -3,13 +3,15 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const CODE_SRC = readFileSync(
-  resolve(
-    import.meta.dirname,
-    "../skills/visual-teach/assets/components/code/code.js"
-  ),
-  "utf8"
-);
+const COMPONENTS = ["checklist", "code", "diagram", "math", "quiz", "sandbox"];
+const source = (name) =>
+  readFileSync(
+    resolve(
+      import.meta.dirname,
+      `../skills/visual-teach/assets/components/${name}/${name}.js`
+    ),
+    "utf8"
+  );
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -38,22 +40,24 @@ describe("vtBase.register", () => {
   });
 });
 
-describe("a component loaded without base.js", () => {
-  it("warns and leaves its blocks unwired", () => {
+// A workspace can hold no base.js at all, or one copied before `register`
+// existed; either way the component must stay inert rather than throw.
+describe.each([
+  ["no base.js", undefined],
+  ["an older base.js", { init() {} }],
+])("a component loaded with %s", (_, base) => {
+  it.each(COMPONENTS)("%s warns and does not throw", (name) => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const vtBase = window.vtBase;
-    delete window.vtBase;
-    document.body.innerHTML =
-      '<div class="vt-code"><button class="vt-code-copy"></button><pre></pre></div>';
+    window.vtBase = base;
     try {
-      new Function(CODE_SRC)();
+      expect(() => new Function(source(name))()).not.toThrow();
     } finally {
       window.vtBase = vtBase;
     }
 
-    expect(document.querySelector(".vt-code-copy").innerHTML).toBe("");
     expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining("code.js loaded without")
+      expect.stringContaining(`${name}.js loaded without`)
     );
   });
 });

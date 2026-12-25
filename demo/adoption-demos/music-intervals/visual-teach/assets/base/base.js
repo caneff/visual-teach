@@ -1,4 +1,4 @@
-/* Each component file is self-contained so it can be copied on its own. */
+/* Components need this file: link it before any component script. */
 (function () {
   /* Cross-origin-safe theme bridge: works even over file://, where a parent
    iframe cannot reach contentDocument to set the theme directly. */
@@ -135,19 +135,24 @@
     }
   }
 
-  /* Shared structural guard: warns and returns false if `block` is missing any
-   of `selectors` — every component used to define its own copy of this. */
-  function ensure(block, selectors) {
-    var blockClass =
+  /* The block's own vt- class, to name it in a warning. */
+  function blockClass(block) {
+    return (
       Array.from(block.classList).find(function (c) {
         return c.startsWith("vt-");
-      }) || block.className;
+      }) || block.className
+    );
+  }
+
+  /* Structural guard: warns and returns false if `block` is missing any of
+   `selectors`. */
+  function ensure(block, selectors) {
     var ok = true;
     selectors.forEach(function (sel) {
       if (!block.querySelector(sel)) {
         console.warn(
           "visual-teach: " +
-            blockClass +
+            blockClass(block) +
             " missing required " +
             sel +
             " — left inert"
@@ -158,8 +163,7 @@
     return ok;
   }
 
-  /* Shared ready-state loop: every component used to hand-roll its own
-   "run now or on DOMContentLoaded" check. Pass a selector to wire each
+  /* Runs now, or on DOMContentLoaded if the page is still loading. Pass a selector to wire each
    matching element (errors per-element are caught and warned); pass a
    falsy selector to run `fn` once, with no element, for global setup
    (e.g. math's document-wide KaTeX pass). */
@@ -195,6 +199,7 @@
     wireThemeToggle: wireThemeToggle,
     wireAnchors: wireAnchors,
     wireBreakout: wireBreakout,
+    blockClass: blockClass,
     ensure: ensure,
     register: register,
     init: init,
@@ -205,11 +210,5 @@
     window.vtBase = vtBase;
   }
 
-  if (typeof document !== "undefined") {
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", init);
-    } else {
-      init();
-    }
-  }
+  if (typeof document !== "undefined") register(null, init, "base");
 })();

@@ -68,7 +68,7 @@
     } catch (e) {}
   }
 
-  if (typeof window !== "undefined" && window.vtBase) {
+  if (typeof window !== "undefined" && window.vtBase?.register) {
     window.vtBase.register(".vt-code", wireCodeBlock, "code");
     window.vtBase.register(".vt-io", wireIO, "io");
     window.vtBase.register(null, initPrism, "prism");

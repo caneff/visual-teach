@@ -95,7 +95,7 @@
     ensureKatex().then(renderKatex);
   }
 
-  if (typeof window !== "undefined" && window.vtBase) {
+  if (typeof window !== "undefined" && window.vtBase?.register) {
     window.vtBase.register(null, initKatex, "math");
   } else if (typeof window !== "undefined") {
     console.warn(

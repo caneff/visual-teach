@@ -1,6 +1,6 @@
 /* Component CSS (callout, table, chip/pill/badge/level/kbd, checklist, quiz,
    code block, Prism tokens, diagram, math, teacher-box) lives in its own file —
-   every Component is self-contained so it can be copied on its own. */
+   each Component is copied together with Base. */
 
 /* light-dark(light, dark) picks per the computed color-scheme — one definition
    per token instead of a separate dark palette block. Theme control lives in
