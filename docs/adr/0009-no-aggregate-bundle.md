@@ -1,6 +1,12 @@
 # No aggregate bundle — Base + Components is the delivery
 
-Status: accepted
+Status: accepted, amended by issue #259
+
+Amendment (#259): `ensure` and the ready-state wiring (`register`) now live in
+`base.js`, which every page already links. The parts of the Decision below that
+remove `ensure` from `base.js` and keep a `_ensure` in each Component no longer
+hold. A Component is copied together with Base. There is still no aggregate
+bundle.
 
 ## Context
 
