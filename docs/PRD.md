@@ -76,9 +76,9 @@ err toward expressive, not minimal.
 
 A workspace's `./assets/` gets the component library copied in (per **ADR 0001**;
 per-component, not an aggregate bundle — see **ADR 0009**): the Base spine
-(`base/base.css` + `base/base.js`), the `visual-teach.md` catalog, and the
-Components the lessons use. Lessons use documented `vt-*` classes + `data-*`
-attributes; each component's script scans on load and wires its block.
+(`base/base.css` + `base/base.js`), the `visual-teach.md` catalog, and the Components.
+Lessons use documented `vt-*` classes + `data-*` attributes; each component's script
+scans on load and wires its block.
 **Class-convention progressive enhancement** — no framework, build,
 custom-element runtime, or MCP.
 
@@ -89,13 +89,12 @@ until JS runs. Graceful degradation is a requirement, not a nicety.
 
 Distributed as a standalone installable skill (`skills/visual-teach/`, installed with
 `npx skills add caneff/visual-teach`), composed with upstream `/teach` rather than forking it;
-the per-component seeding protocol lives in its own `SKILL.md` — **ADR 0010** (superseding the
-owned-fork model of ADR 0006).
+the per-component seeding protocol lives in its own `SKILL.md` — **ADR 0010**.
 
 ## 7. How the component library reaches lessons
 
 visual-teach is a separate skill installed alongside upstream `/teach`, not a fork of it
-(ADR 0010, superseding ADR 0006). It bundles the full component collection under its own
+(ADR 0010). It bundles the full component collection under its own
 `assets/` and carries an explicit per-component seeding protocol in its `SKILL.md`; the two
 skills compose — visual-teach seeds, `/teach` authors.
 
@@ -192,8 +191,7 @@ visual-teach has no explicit verb. Invoked in a fresh workspace, it seeds the co
 assets as its first action; `/teach` then authors lessons using `vt-*` blocks per the
 Catalog. No separate seeding step is needed by the user.
 
-See ADR 0010 for the current thin-separation distribution model (it supersedes the
-owned-fork record in ADR 0006).
+See ADR 0010 for the current thin-separation distribution model.
 
 ## 10. The hard bet: runnable code (deferred)
 
@@ -206,7 +204,7 @@ sandbox or multi-language runner.
 ## 11. Status & milestones
 
 - [x] Research + decisions (`docs/visual-plan-analysis.md`, ADRs, `GLOSSARY.md`)
-- [x] Composition feasibility de-risked — 5/5 empirical (ADR 0002)
+- [x] Composition feasibility de-risked — 5/5 empirical (ADR 0010)
 - [x] v1 prototype built: `SKILL.md` + `assets/visual-teach.{css,js,md}`
 - [x] Render-verified: CSS tokens + `color-mix`, quiz reveal, checklist
       persistence all work from `file://`
@@ -252,7 +250,7 @@ sandbox or multi-language runner.
 ## References
 
 - ADR 0001 — copy assets into each workspace (`docs/adr/0001-*`)
-- ADR 0010 — thin separation, current distribution model; supersedes the owned fork of ADR 0006 (`docs/adr/0010-*`)
+- ADR 0010 — thin separation, current distribution model (`docs/adr/0010-*`)
 - ADR 0004 — no Convert verb (`docs/adr/0004-*`)
 - `GLOSSARY.md` — glossary (visual-teach, Component, Catalog, …)
 - `docs/visual-plan-analysis.md` — the research that motivated the split

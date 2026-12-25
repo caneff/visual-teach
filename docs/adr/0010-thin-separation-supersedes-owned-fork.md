@@ -4,10 +4,10 @@ Status: accepted
 
 ## Context
 
-ADR 0006 established that visual-teach **owns a fork of `/teach`** as
-`.claude/skills/teach/`. The fork bundled the full component collection and
-injected an explicit per-component seeding protocol into the skill. The rationale
-was that a first-class authoring skill needed the pedagogy baked in.
+visual-teach **owned a fork of `/teach`** as `.claude/skills/teach/`. The fork
+bundled the full component collection and injected an explicit per-component
+seeding protocol into the skill. The rationale was that a first-class authoring
+skill needed the pedagogy baked in.
 
 In practice, maintaining the fork created ongoing synchronisation cost:
 `sync-teach-assets.sh` had to be run after every component change, `derive-treatment.sh`
@@ -46,10 +46,31 @@ Retire the owned fork (thin separation supersedes the fork model):
   sequence) versus `teach-base` alone. No script needed to derive the treatment
   arm; the two skills are installed and composed directly.
 
+## Considered options
+
+Two earlier designs were tried and dropped.
+
+- **Add-on to an unmodified, third-party `/teach`** (`mattpocock/skills`), with
+  conventions reaching it only through files in `./assets/`. `/teach` sets
+  `disable-model-invocation: true`, which blocks every programmatic path (Skill
+  tool, subagent preload, hooks, CLI, settings, @-mention), so no code or wrapper
+  can start it: only a human typing `/teach` can. Verified; do not
+  re-investigate. The channel was therefore the filesystem: `/teach`'s charter
+  says to read `./assets/` and build from the components already there. A new
+  workspace needed one `/visual-teach` to seed those files. Even unseeded, 5 of 5
+  fresh workspaces (run with a local `teach-base` proxy, `/teach` minus the
+  invocation flag) copied the assets in and authored with `vt-*` blocks (June
+  2026, so `docs/adoption-floor.md` discards it as a measurement: it predates the
+  control fix in `5891660`).
+  Dropped (#111) because that reuse was emergent: an owned fork could state the
+  seeding rules inside the authoring skill.
+- **Owned fork of `/teach`.** Dropped for the maintenance cost described under
+  Context. The current design composes with upstream `/teach` again, and keeps the
+  explicit seeding protocol in visual-teach's own `SKILL.md`, which the fork had
+  assumed needed owning the pedagogy.
+
 ## Consequences
 
-- ADR 0006 is superseded (kept for history; the owned-fork model no longer
-  applies).
 - `tests/teach-skill.test.mjs` and `tests/ab-treatment.test.mjs` are deleted —
   both tested properties of the now-deleted fork. `tests/skill.mjs` passes
   unchanged, now covering the root visual-teach `SKILL.md` which carries the

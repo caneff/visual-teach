@@ -36,8 +36,8 @@ merely nicer to have, or content the skill cannot generate in the first place.
 ## Probe against canonical assets, not the per-course bundle
 
 ADR 0001 copies the assets into each workspace, so a course's bundled
-`visual-teach.css` is a snapshot that drifts from the canonical `./assets/` as the
-library is fixed. A probe that loads the **bundled** CSS tests stale code and
+assets are a snapshot that drifts from the canonical `./assets/` as the
+library is fixed. A probe that loads the **bundled** copy tests stale code and
 yields false positives (a narrow-viewport probe "found" a `vt-split` overflow that
 was already fixed in canonical). Point probes at the root `./assets/`.
 
@@ -62,12 +62,6 @@ existing primitives already express the generatable content:
   distractors are themselves computed values encoding specific misconceptions
   fully serves "compute it, then confront the wrong mental model" pedagogy. A
   free-text input would add autograding nicety, not pedagogical content.
-- **Vendored / baked mermaid** — `vt-mermaid` loads mermaid as a classic
-  `<script src=CDN>`, which renders from a double-clicked `file://` page with no
-  local server **when online**. Offline-only is the sole gap, and closing it
-  (bake-to-SVG or a vendored bundle) risks reintroducing the module-CORS
-  needs-a-server footgun that the `type="module"` ban exists to avoid. Not worth
-  it (issue #103 closed not-planned).
 
 ## The flip side: robustness findings are real
 
@@ -77,13 +71,12 @@ and quiz state under forced-colors (#101), and the `@media print` hardening
 (#100). Robustness/a11y axes — not new components — are where the remaining value
 is.
 
-## Note, 2026-12-15: mermaid is vendored after all
+## Mermaid and KaTeX are vendored
 
-The "Vendored / baked mermaid" bullet above is superseded. Commit 446da48
-(2026-08-12) vendored `mermaid.min.js` for offline `file://` rendering as a
-classic script, so the module-CORS risk named above does not arise.
-`assets/mermaid.js` loads the copy beside it and falls back to the CDN. KaTeX
+`mermaid.min.js` ships in `assets/` so diagrams render offline over `file://`;
+`assets/mermaid.js` loads the copy beside it and falls back to the CDN. Both are
+classic scripts, so the module-CORS needs-a-server footgun does not arise. KaTeX
 is vendored the same way. ADR 0001 (copy assets into each workspace) is what
-requires the copies. A review on 2026-12-15 (caneff/agent-skills#2893) asked
-whether the 4.3 MB of bundles belong in git, and the answer was yes: they take
-about 1.5 MB of the pack, with one version of each file ever committed.
+requires the copies. The 4.3 MB of bundles belong in git (ruled 2026-12-15,
+caneff/agent-skills#2893): they take about 1.5 MB of the pack, with one version
+of each file ever committed.
