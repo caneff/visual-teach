@@ -1,15 +1,5 @@
 /* Components need this file: link it before any component script. */
 (function () {
-  /* Cross-origin-safe theme bridge: works even over file://, where a parent
-   iframe cannot reach contentDocument to set the theme directly. */
-  function wireThemeBridge(win) {
-    win.addEventListener("message", function (e) {
-      var t = e.data && e.data.vtTheme;
-      if (t === "dark" || t === "light")
-        win.document.documentElement.dataset.theme = t;
-    });
-  }
-
   function wireThemeToggle(win) {
     var doc = win.document;
     if (doc.querySelector(".vt-theme-toggle")) return;
@@ -129,7 +119,6 @@
   function init() {
     wireAnchors();
     if (typeof window !== "undefined") {
-      wireThemeBridge(window);
       wireThemeToggle(window);
       wireBreakout();
     }
@@ -195,7 +184,6 @@
   // Plain-script export (no ESM `export`) so lessons load via a classic
   // <script src> over file:// — no module CORS, no local server.
   var vtBase = {
-    wireThemeBridge: wireThemeBridge,
     wireThemeToggle: wireThemeToggle,
     wireAnchors: wireAnchors,
     wireBreakout: wireBreakout,

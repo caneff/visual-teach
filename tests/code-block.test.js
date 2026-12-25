@@ -77,12 +77,19 @@ describe("vt-code copy button", () => {
     expect(btn.innerHTML).toContain("<rect");
   });
 
-  it("does nothing when clipboard API is unavailable (no throw)", () => {
+  it.each([
+    [
+      "the browser refuses the clipboard",
+      { writeText: () => Promise.reject(new Error("denied")) },
+    ],
+    ["the browser has no clipboard", undefined],
+  ])("shows a failed state for 2s when %s", async (_name, clipboard) => {
     Object.defineProperty(navigator, "clipboard", {
-      value: undefined,
+      value: clipboard,
       writable: true,
       configurable: true,
     });
+    vi.useFakeTimers();
 
     setup(`
       <div class="vt-code">
@@ -91,7 +98,44 @@ describe("vt-code copy button", () => {
       </div>
     `);
 
-    expect(() => document.querySelector(".vt-code-copy").click()).not.toThrow();
+    const btn = document.querySelector(".vt-code-copy");
+    btn.click();
+    await vi.advanceTimersByTimeAsync(0); // let a rejection reach its handler
+
+    const live = document.querySelector("[aria-live]");
+    expect(live.textContent).toBe("Copy failed");
+
+    vi.advanceTimersByTime(1999);
+    expect(btn.innerHTML).toContain("M18 6");
+
+    vi.advanceTimersByTime(1);
+    expect(btn.innerHTML).toContain("<rect");
+    expect(live.textContent).toBe("");
+  });
+
+  it("announces a copy and restarts the 2s on a second click", async () => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: vi.fn(() => Promise.resolve()) },
+      writable: true,
+      configurable: true,
+    });
+    vi.useFakeTimers();
+
+    setup(`
+      <div class="vt-code">
+        <div class="vt-code-head"><span>f.js</span><button class="vt-code-copy">Copy</button></div>
+        <pre><code>x = 1</code></pre>
+      </div>
+    `);
+
+    const btn = document.querySelector(".vt-code-copy");
+    btn.click();
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(document.querySelector("[aria-live]").textContent).toBe("Copied");
+
+    btn.click();
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(btn.innerHTML).toContain("M20 6");
   });
 });
 
@@ -129,6 +173,27 @@ describe("vt-code Prism init", () => {
       </div>
     `);
     // No Prism global — should not throw
+  });
+
+  it("warns to console when Prism.highlightAll throws", () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const error = new Error("bad grammar");
+    globalThis.Prism = {
+      highlightAll: () => {
+        throw error;
+      },
+    };
+
+    setup(`
+      <div class="vt-code">
+        <pre><code class="language-python">x = 1</code></pre>
+      </div>
+    `);
+
+    expect(warnSpy).toHaveBeenCalledWith(
+      expect.stringContaining("highlight"),
+      error
+    );
   });
 
   it("warns to console when a language-X block has no grammar loaded", () => {
