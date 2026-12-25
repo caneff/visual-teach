@@ -10,9 +10,9 @@ hand-maintained aggregates: `assets/visual-teach.js` and
 This was the original "one stylesheet + one script" delivery (ADR 0001) and was
 offered to lessons as "Option A — monolithic bundle" in the Catalog.
 
-After ADR 0006 moved the project to the component-collection model (each
+After the project moved to the component-collection model (each
 Component self-contained and copyable; the owned `/teach` skill seeds
-per-Component), the aggregates became a parallel, hand-kept _source_ rather than
+per-Component; see ADR 0010 § Considered options), the aggregates became a parallel, hand-kept _source_ rather than
 a derivative:
 
 - The same behaviour existed three times — the helper layer
@@ -51,9 +51,8 @@ not drift to be eliminated.
 ## Consequences
 
 - ADR 0001's "copy into each workspace, don't share a global install" decision
-  stands; only its naming of `visual-teach.js`/`.css` as the copied unit is
-  superseded — the copied unit is now Base + the needed Components.
-- ADR 0006's component-collection migration is complete: the parallel aggregate
+  stands, and the copied unit is Base + the needed Components.
+- The component-collection migration is complete: the parallel aggregate
   source it left behind is gone.
 - The "one stylesheet + one script" identity in README, CONTEXT.md, SKILL.md,
   and docs/PRD.md is restated as "Base + Components".
