@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { injectAxe, checkA11y } from "axe-playwright";
+import { writeFileSync } from "fs";
 import { dirname, resolve } from "path";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "../skills/visual-teach");
@@ -383,5 +384,145 @@ test.describe("axe a11y", () => {
     await page.waitForLoadState("networkidle");
     await injectAxe(page);
     await checkA11y(page, undefined, WCAG_OPTIONS);
+  });
+});
+
+// ── Blocks on a loaded page ────────────────────────────────────────────────
+// Each of these went wrong only on a real page: two blocks together, or a block
+// drawn after load.
+
+// A page on disk that links the library as a lesson does, so scripts run in
+// real load order.
+async function loadPage(page, testInfo, body, scripts = []) {
+  const tags = ["assets/base/base.js", ...scripts]
+    .map((s) => `<script src="${url(s)}"></script>`)
+    .join("");
+  const css = [
+    "assets/base/base.css",
+    "assets/components/code/code.css",
+    "assets/components/diagram/diagram.css",
+  ]
+    .map((s) => `<link rel="stylesheet" href="${url(s)}">`)
+    .join("");
+  const file = testInfo.outputPath("page.html");
+  writeFileSync(
+    file,
+    `<!DOCTYPE html><meta charset="utf-8">${css}${tags}<main>${body}</main>`
+  );
+  await page.goto(pathToFileURL(file).href);
+  await page.waitForLoadState("networkidle");
+}
+
+const CHECKLIST_JS = "assets/components/checklist/checklist.js";
+const checklist = `<ol class="vt-checklist">
+  <li><input type="checkbox"><div>Step one</div></li>
+</ol>`;
+
+test.describe("two checklists on one page", () => {
+  test("ticking the second leaves the first alone, also after a reload", async ({
+    page,
+  }, testInfo) => {
+    await loadPage(page, testInfo, checklist + checklist, [CHECKLIST_JS]);
+    const boxes = page.locator(".vt-checklist input");
+    await page.locator(".vt-checklist label").nth(1).click();
+    await expect(boxes.nth(1)).toBeChecked();
+    await expect(boxes.nth(0)).not.toBeChecked();
+
+    await page.reload();
+    await expect(boxes.nth(1)).toBeChecked();
+    await expect(boxes.nth(0)).not.toBeChecked();
+  });
+
+  test("a single checklist keeps the ticks saved under its old key", async ({
+    page,
+  }, testInfo) => {
+    await loadPage(page, testInfo, checklist, [CHECKLIST_JS]);
+    await page.evaluate(() =>
+      localStorage.setItem(
+        "vt-checklist:" + location.pathname,
+        JSON.stringify({ 0: true })
+      )
+    );
+    await page.reload();
+    await expect(page.locator(".vt-checklist input")).toBeChecked();
+  });
+});
+
+test.describe("mermaid labels", () => {
+  const draw = async (page, testInfo, source) => {
+    await loadPage(
+      page,
+      testInfo,
+      `<div class="vt-diagram"><div class="vt-mermaid">${source}</div></div>`,
+      ["assets/mermaid.js"]
+    );
+    await page.waitForSelector(".vt-mermaid svg");
+    return page.locator(".vt-mermaid .nodeLabel").first();
+  };
+
+  test("a <br/> in a label breaks the line", async ({ page }, testInfo) => {
+    const node = await draw(
+      page,
+      testInfo,
+      "flowchart LR\n A[first<br/>second]"
+    );
+    expect(await node.innerText()).toBe("first\nsecond");
+  });
+
+  test("an escaped <T> is no syntax error, and #lt;T#gt; shows it", async ({
+    page,
+  }, testInfo) => {
+    const node = await draw(
+      page,
+      testInfo,
+      'flowchart LR\n A["List&lt;T&gt;"]'
+    );
+    await expect(node).toContainText("List");
+
+    const written = await draw(
+      page,
+      testInfo,
+      'flowchart LR\n A["List#lt;T#gt;"]'
+    );
+    await expect(written).toHaveText("List<T>");
+  });
+});
+
+test.describe("breakout on load", () => {
+  const code = (id) =>
+    `<div class="vt-code" id="${id}"><pre><code>${"x".repeat(45)}</code></pre></div>`;
+  const width = (page, sel) =>
+    page.locator(sel).evaluate((el) => el.getBoundingClientRect().width);
+
+  test("a code block below a split keeps the column width", async ({
+    page,
+  }, testInfo) => {
+    await loadPage(
+      page,
+      testInfo,
+      `<div class="vt-split"><div>${code("nested")}</div><div>b</div></div>${code("plain")}`
+    );
+    expect(await width(page, "#plain")).toBe(700);
+  });
+
+  test("a mermaid diagram has the same width on load and after a resize", async ({
+    page,
+  }, testInfo) => {
+    const nodes = Array.from(
+      { length: 6 },
+      (_, i) => `N${i}[Step number ${i}]`
+    );
+    await loadPage(
+      page,
+      testInfo,
+      `<div class="vt-diagram" id="d"><div class="vt-mermaid">flowchart LR\n ${nodes.join(" --> ")}</div></div>`,
+      ["assets/mermaid.js"]
+    );
+    await page.waitForSelector(".vt-mermaid svg");
+    const onLoad = await width(page, "#d");
+
+    await page.evaluate(() => window.dispatchEvent(new Event("resize")));
+    await page.waitForTimeout(400); // past the resize debounce
+    expect(await width(page, "#d")).toBe(onLoad);
   });
 });

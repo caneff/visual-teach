@@ -165,6 +165,15 @@ there; only blocks whose content actually overflows break out.
 - **Wide diagrams with SVG:** a wide SVG keeps full size and scrolls within the frame
   (does not shrink to mush). Normal diagrams keep their shrink-to-fit mobile behavior.
 
+## Mermaid diagrams
+
+Put the source in `<div class="vt-mermaid">` inside a `vt-diagram`, and link
+`../assets/mermaid.js`. The source is read as HTML, so `<br/>` in a label breaks
+the line.
+
+Mermaid drops anything in a label that looks like a tag, escaped or not. To show
+`List<T>`, write `A["List#lt;T#gt;"]`.
+
 ## Quiz authoring rules
 
 Keep option text to roughly equal visible length. Use uniform inline `<code>` so
