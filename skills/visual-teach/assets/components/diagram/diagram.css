@@ -170,17 +170,6 @@
   flex: 1 1 8rem;
 }
 
-/* row — keep items on one line (e.g. the five fields of a cron expression read
-   "* * * * *", never wrapped). Scrolls horizontally if it overflows. */
-.vt-row.nowrap {
-  flex-wrap: nowrap;
-  justify-content: center;
-  overflow-x: auto;
-}
-.vt-row.nowrap > .vt-col {
-  flex: 0 0 auto;
-}
-
 .vt-col-label,
 .vt-split-label {
   font-family: var(--vt-ui-font);

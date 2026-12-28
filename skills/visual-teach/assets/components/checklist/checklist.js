@@ -110,9 +110,9 @@
     render();
   }
 
-  if (typeof window !== "undefined" && window.vtBase?.register) {
+  if (window.vtBase?.register) {
     window.vtBase.register(".vt-checklist", wireChecklist, "checklist");
-  } else if (typeof window !== "undefined") {
+  } else {
     console.warn(
       "visual-teach: checklist.js loaded without visual-teach base.js — not wired"
     );
@@ -120,7 +120,5 @@
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = { wireChecklist: wireChecklist };
-  } else if (typeof window !== "undefined") {
-    window.vtChecklist = { wireChecklist: wireChecklist };
   }
 })();

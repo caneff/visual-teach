@@ -12,7 +12,7 @@ const JS_SRC = readFileSync(
 
 function setup(html) {
   document.body.innerHTML = html;
-  new Function(JS_SRC.replace(/^export\s+/gm, ""))();
+  new Function(JS_SRC)();
 }
 
 beforeEach(() => {

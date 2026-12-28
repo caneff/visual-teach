@@ -84,17 +84,11 @@
     ensureKatex().then(renderKatex);
   }
 
-  if (typeof window !== "undefined" && window.vtBase?.register) {
+  if (window.vtBase?.register) {
     window.vtBase.register(null, initKatex, "math");
-  } else if (typeof window !== "undefined") {
+  } else {
     console.warn(
       "visual-teach: math.js loaded without visual-teach base.js — not wired"
     );
-  }
-
-  if (typeof module !== "undefined" && module.exports) {
-    module.exports = { initKatex: initKatex, renderKatex: renderKatex };
-  } else if (typeof window !== "undefined") {
-    window.vtMath = { initKatex: initKatex, renderKatex: renderKatex };
   }
 })();

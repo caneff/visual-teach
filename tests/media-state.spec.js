@@ -31,26 +31,29 @@ const WCAG_OPTIONS = {
 // ── Print ──────────────────────────────────────────────────────────────────
 
 test.describe("print media", () => {
-  test("base demo — theme toggle and code copy hidden, light tokens active", async ({
+  test("code demo — printed code blocks show no copy button", async ({
+    page,
+  }) => {
+    await page.goto(url("assets/components/code/demo.html"));
+    await page.waitForLoadState("networkidle");
+    const copies = page.locator(".vt-code-copy");
+    await expect(copies.first()).toBeVisible();
+    await page.emulateMedia({ media: "print" });
+    for (const btn of await copies.all()) {
+      await expect(btn).toBeHidden();
+    }
+  });
+
+  test("base demo — theme toggle hidden, light tokens active", async ({
     page,
   }) => {
     await page.goto(url("assets/base/demo.html"));
     await page.waitForLoadState("networkidle");
 
-    // Inject a copy button stub so we can assert it is hidden in print
-    await page.evaluate(() => {
-      const btn = document.createElement("button");
-      btn.className = "vt-code-copy";
-      document.body.appendChild(btn);
-    });
-
     await page.emulateMedia({ media: "print" });
 
     const toggle = page.locator(".vt-theme-toggle");
     await expect(toggle).toBeHidden();
-
-    const copy = page.locator(".vt-code-copy");
-    await expect(copy).toBeHidden();
 
     // Light-theme token is active even if data-theme="dark" is set.
     // Read a resolved background-color, not the raw --vt-paper property:

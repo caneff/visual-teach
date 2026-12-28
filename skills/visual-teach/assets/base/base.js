@@ -47,11 +47,9 @@
     document.querySelectorAll("h2, h3").forEach(function (h) {
       if (h.querySelector(".vt-anchor")) return;
       var clone = h.cloneNode(true);
-      clone
-        .querySelectorAll(".vt-num, .sc-sub, .vt-anchor")
-        .forEach(function (n) {
-          n.remove();
-        });
+      clone.querySelectorAll(".vt-num, .vt-anchor").forEach(function (n) {
+        n.remove();
+      });
       var base = slugify(clone.textContent || "");
       if (!base) return;
       var slug = h.id || base,

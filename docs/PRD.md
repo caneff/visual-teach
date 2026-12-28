@@ -125,7 +125,7 @@ on consistency + a11y + DRY; they need not be flashier. The verbatim-extracted
 blocks are starting points to _raise where it pays_, not finished. Walk + verdicts
 tracked below.
 
-**v1 (built, render-verified):** page shell (`vt-kicker`/`h1`/`vt-lede`/`vt-meta`/
+**v1 (built, render-verified):** page shell (`vt-kicker`/`h1`/`vt-lede`/`vt-metabar`/
 `h2>vt-num`), prose (auto-themed), `vt-callout` (+tones info/insight/success/risk/
 warn), table, `vt-pill`, `vt-checklist` (persisted, auto progress+reset),
 `vt-quiz` (reveal + feedback), `vt-teacher`, `vt-sources`, print rules.
