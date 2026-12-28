@@ -10,12 +10,6 @@ node_modules/
 !.env.example
 probe-adoption.sh
 
-# Generated stress-test courses (local only for now)
-# Ignore course contents but not the methodology docs themselves
-course-tests/*
-!course-tests/CHECKLIST.md
-!course-tests/FINDINGS.md
-
 # Playwright
 playwright-report/
 test-results/

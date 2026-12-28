@@ -119,12 +119,6 @@ h1 {
   font-style: italic;
   margin-bottom: 0.5rem;
 }
-.vt-meta {
-  font-family: var(--vt-ui-font);
-  font-size: 0.85rem;
-  color: var(--vt-muted);
-  margin-bottom: 2.5rem;
-}
 h2 {
   font-family: var(--vt-ui-font);
   font-size: 1.25rem;
@@ -383,34 +377,9 @@ a code {
     color-scheme: light;
   }
 
-  /* Screen-only interactive chrome: hide the theme toggle (fixed, top-right)
-     and code copy buttons so they do not print over the lesson content. */
-  .vt-theme-toggle,
-  .vt-code-copy {
+  /* The fixed theme toggle would print over the lesson. */
+  .vt-theme-toggle {
     display: none;
-  }
-
-  /* Non-option quiz buttons (vt-quiz-check, vt-reset) are hidden —
-     interactivity is meaningless on paper.
-     Quiz options (.vt-quiz button.opt) intentionally still print: the
-     display:none here (spec 0,1,1) is overridden by
-     .vt-quiz button.opt { display:block } (spec 0,2,1) so all options
-     stay visible, making a printed quiz self-contained and answerable on paper. */
-  .vt-quiz button,
-  .vt-reset {
-    display: none;
-  }
-
-  .vt-diagram {
-    border: 1px solid #ccc;
-    background: none;
-  }
-  .vt-node,
-  .vt-box {
-    border: 1px solid #ccc;
-  }
-  .vt-split {
-    grid-template-columns: 1fr 1fr;
   }
 }
 

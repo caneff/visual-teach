@@ -13,7 +13,7 @@ const JS_SRC = readFileSync(
 function setup(html) {
   document.body.innerHTML = html;
   // Evaluate the component script as a plain UMD/IIFE so it self-wires the DOM.
-  new Function(JS_SRC.replace(/^export\s+/gm, ""))();
+  new Function(JS_SRC)();
 }
 
 beforeEach(() => {
