@@ -213,12 +213,14 @@ describe("checklist — several lists on one page", () => {
     const keyed = makeChecklist(
       `<ol class="vt-checklist" data-key="k"><li><input type="checkbox"><div>Step</div></li></ol>`
     );
-    const keyless = makeChecklist(html);
-    wireChecklist(keyed);
-    wireChecklist(keyless);
-    tick(keyless);
-    expect(Object.keys(localStorage)).toEqual([
+    const first = makeChecklist(html);
+    const second = makeChecklist(html);
+    [keyed, first, second].forEach(wireChecklist);
+    tick(first);
+    tick(second);
+    expect(Object.keys(localStorage).sort()).toEqual([
       `vt-checklist:${location.pathname}`,
+      `vt-checklist:${location.pathname}#1`,
     ]);
   });
 
