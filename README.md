@@ -21,6 +21,8 @@ npx skills add caneff/visual-teach
 
 That drops the skill (`SKILL.md` + `assets/`) into your agent's skills
 directory. Nothing else here ships. The demos, tests, and docs stay for reading.
+The demo courses link the library by relative path, so a demo folder copied out
+of the repo loses its styling and scripts.
 
 ## See it
 
