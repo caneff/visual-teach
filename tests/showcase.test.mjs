@@ -40,7 +40,7 @@ test("a component with no demo.html fails the build", () => {
   const run = showcase();
 
   expect(run.status).toBe(1);
-  expect(run.stderr).toContain("newcomer");
+  expect(run.stderr).toContain("missing demo.html in components: newcomer");
 });
 
 test("a new component reaches the page with its CSS and script", () => {
