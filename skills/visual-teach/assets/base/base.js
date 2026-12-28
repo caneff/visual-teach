@@ -41,7 +41,6 @@
       .replace(/-+/g, "-");
   }
 
-  /* Skips headings that already carry an anchor (hand-authored demos). */
   function wireAnchors() {
     var seen = {};
     document.querySelectorAll("h2, h3").forEach(function (h) {
@@ -139,8 +138,7 @@
     );
   }
 
-  /* Structural guard: warns and returns false if `block` is missing any of
-   `selectors`. */
+  /* Warns and returns false if `block` is missing any of `selectors`. */
   function ensure(block, selectors) {
     var ok = true;
     selectors.forEach(function (sel) {
@@ -158,10 +156,9 @@
     return ok;
   }
 
-  /* Runs now, or on DOMContentLoaded if the page is still loading. Pass a selector to wire each
-   matching element (errors per-element are caught and warned); pass a
-   falsy selector to run `fn` once, with no element, for global setup
-   (e.g. math's document-wide KaTeX pass). */
+  /* Pass a selector to wire each matching element (errors per-element are
+   caught and warned); pass a falsy selector to run `fn` once, with no element,
+   for global setup (e.g. math's document-wide KaTeX pass). */
   function register(selector, fn, name) {
     function run() {
       if (!selector) {
