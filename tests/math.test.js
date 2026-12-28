@@ -150,3 +150,17 @@ describe("initKatex — error resilience", () => {
     expect(document.querySelector(".vt-math").textContent).toBe("\\broken{");
   });
 });
+
+describe("initKatex — a KaTeX file is missing", () => {
+  it("names the file in the console", () => {
+    document.head.innerHTML = "";
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    setup('<div class="vt-math">\\gamma</div>');
+    document
+      .querySelector('script[src$="katex.min.js"]')
+      .dispatchEvent(new Event("error"));
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringMatching(/could not load .*katex\/katex\.min\.js$/)
+    );
+  });
+});

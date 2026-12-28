@@ -77,8 +77,9 @@
     if (!main) return;
 
     function applyBreakout() {
+      // Direct children only: base.css widens nothing nested.
       var candidates = main.querySelectorAll(
-        ".vt-table-wrap, .vt-code, .vt-diagram"
+        ":scope > :is(.vt-table-wrap, .vt-code, .vt-diagram)"
       );
       if (!candidates.length) return;
 
@@ -108,6 +109,13 @@
     }
 
     applyBreakout();
+
+    // A block drawn after load (Mermaid) is measured again. Toggling .vt-wide
+    // is an attribute change and the clones go on <body>, so this cannot loop.
+    new MutationObserver(applyBreakout).observe(main, {
+      childList: true,
+      subtree: true,
+    });
 
     var resizeTimer;
     window.addEventListener("resize", function () {

@@ -184,3 +184,50 @@ describe("checklist — a11y", () => {
     expect(bar.getAttribute("aria-valuenow")).toBe("50");
   });
 });
+
+// ── Several lists on one page ────────────────────────────────────────────────
+
+describe("checklist — several lists on one page", () => {
+  const html = `<ol class="vt-checklist"><li><input type="checkbox"><div>Step</div></li></ol>`;
+  const tick = (list) => {
+    const box = list.querySelector("input");
+    box.checked = true;
+    box.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+
+  it("gives two keyless lists their own ids and storage keys", () => {
+    const first = makeChecklist(html);
+    const second = makeChecklist(html);
+    wireChecklist(first);
+    wireChecklist(second);
+    expect(first.querySelector("input").id).not.toBe(
+      second.querySelector("input").id
+    );
+    tick(second);
+    expect(Object.keys(localStorage)).toEqual([
+      `vt-checklist:${location.pathname}#1`,
+    ]);
+  });
+
+  it("does not move a keyless list's key when a keyed list precedes it", () => {
+    const keyed = makeChecklist(
+      `<ol class="vt-checklist" data-key="k"><li><input type="checkbox"><div>Step</div></li></ol>`
+    );
+    const first = makeChecklist(html);
+    const second = makeChecklist(html);
+    [keyed, first, second].forEach(wireChecklist);
+    tick(first);
+    tick(second);
+    expect(Object.keys(localStorage).sort()).toEqual([
+      `vt-checklist:${location.pathname}`,
+      `vt-checklist:${location.pathname}#1`,
+    ]);
+  });
+
+  it("holds the progress text in a polite live region", () => {
+    const list = makeChecklist(html);
+    wireChecklist(list);
+    const progress = list.parentNode.querySelector(".vt-progress");
+    expect(progress.getAttribute("aria-live")).toBe("polite");
+  });
+});

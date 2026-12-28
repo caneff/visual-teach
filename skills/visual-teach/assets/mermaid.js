@@ -224,9 +224,10 @@
 
     var list = Array.from(nodes);
     // Stash each diagram's source now; mermaid.run() replaces it with SVG, so we
-    // need the original text to re-render when the theme flips.
+    // need the original to re-render when the theme flips. Saved as HTML because
+    // render() writes it back as HTML: textContent would drop a label's <br/>.
     var sources = list.map(function (n) {
-      return n.textContent;
+      return n.innerHTML;
     });
 
     function render() {

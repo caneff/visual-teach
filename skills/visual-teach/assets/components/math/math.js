@@ -42,26 +42,15 @@
     }
   }
 
-  /* Reuses an existing tag if a consumer already included it — idempotent,
-     safe to double-wire. */
   function loadScript(src) {
     return new Promise(function (resolve) {
-      var existing = document.querySelector('script[src="' + src + '"]');
-      if (existing) {
-        if (existing.dataset.vtLoaded) return resolve();
-        return existing.addEventListener("load", function () {
-          resolve();
-        });
-      }
       var el = document.createElement("script");
       el.src = src;
-      el.addEventListener("load", function () {
-        el.dataset.vtLoaded = "1";
-        resolve();
-      });
-      el.addEventListener("error", function () {
-        resolve();
-      }); // renderKatex() no-ops if katex never loaded
+      el.onload = resolve;
+      el.onerror = function () {
+        console.warn("visual-teach math: could not load " + src);
+        resolve(); // renderKatex() no-ops if katex never loaded
+      };
       document.head.appendChild(el);
     });
   }
