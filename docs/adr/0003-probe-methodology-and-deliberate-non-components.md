@@ -2,7 +2,7 @@
 
 Status: accepted
 
-The `teach-course` probe is a smoke test of the `teach-base` skill, not a
+A course-test probe is a smoke test of the `teach-base` skill, not a
 gap-hunt of the component library. It generates a throwaway course on some
 subject and checks that real lesson content maps onto `vt-*` blocks. The courses
 themselves are disposable scratch — regenerate one when you need to probe; do not
@@ -36,10 +36,11 @@ merely nicer to have, or content the skill cannot generate in the first place.
 ## Probe against canonical assets, not the per-course bundle
 
 ADR 0001 copies the assets into each workspace, so a course's bundled
-assets are a snapshot that drifts from the canonical `./assets/` as the
+assets are a snapshot that drifts from the canonical `skills/visual-teach/assets/` as the
 library is fixed. A probe that loads the **bundled** copy tests stale code and
 yields false positives (a narrow-viewport probe "found" a `vt-split` overflow that
-was already fixed in canonical). Point probes at the root `./assets/`.
+was already fixed in canonical). Point probes at
+`skills/visual-teach/assets/`.
 
 ## Deliberate non-components
 

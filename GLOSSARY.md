@@ -18,7 +18,7 @@ validator, and it does _not_ reimplement `/teach`'s pedagogy. It is invoked befo
 mission, zone-of-proximal-development, citations, and multi-session learning
 state. When visual-teach is installed, invoke it first so that assets are seeded
 before `/teach` authors lessons. Upstream `/teach` discovers and reuses whatever
-is in `./skills/visual-teach/assets/` by its own charter.
+is in the workspace's `./assets/` by its own charter.
 
 **teach-base** — The frozen, pristine A/B control baseline. A copy of the
 upstream `/teach` with only `disable-model-invocation` removed so it can be
@@ -61,7 +61,7 @@ thing. Authored and owned by the `/teach` skill. Opened directly from `file://`.
 
 **Workspace** — A directory holding one topic's teaching artifacts (lessons,
 references, assets, learning records). The component library lives in the
-workspace's `./skills/visual-teach/assets/`. (Term inherited from `/teach`.)
+workspace's `./assets/`. (Term inherited from `/teach`.)
 
 **Author** — The agent (`/teach`) that writes lesson HTML. The author reaches for
 visual-teach components when it wants a block's look and behavior; nothing requires
@@ -69,20 +69,13 @@ it to.
 
 **adoption** — The treatment author firing visual-teach on its own and using **at
 least one `vt-*` block in the lesson markup** (not merely seeding assets into
-`./skills/visual-teach/assets/`). Adoption is **orthogonal** to whether the lesson also builds a
+`./assets/`). Adoption is **orthogonal** to whether the lesson also builds a
 **bespoke** exercise for its produce-win: visual-teach is a _floor_ (commodity
 look and behavior), and bespoke interaction stacks on top, never instead. Target
 is **100%** on every subject. Going fully bespoke without using a `vt-*` block is
 **non-adoption — a defect**, not a "correct" abstention; the floor was thrown away
 and styling reinvented. Measured by a `vt-*` class in `lessons/*.html`, not by
 `vt-` anywhere in the workspace.
-
-**candidate** (or **arm**) — One `description` wording under test in the auto-fire
-bake-off. Candidates are **peers**: there is no privileged "control," and the
-currently-shipped wording is just one more candidate. Each lives as a full
-`SKILL.md` under `scripts/adoption-candidates/` and is swapped into the treatment
-arm by the harness `CANDIDATE` env var. The winning candidate is applied to the
-repo `SKILL.md`; a later edit may move on from it (`docs/adoption-floor.md`).
 
 **Convention** (not "contract") — A documented class + attribute shape for a
 component. Followed for the styling/behavior payoff, not enforced. Deliberately

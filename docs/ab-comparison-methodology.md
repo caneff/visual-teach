@@ -15,8 +15,8 @@ later and compared apples-to-apples against prior results.
 | **Treatment** | upstream `/teach` + `visual-teach` | Full pedagogy **+** visual-teach seeded assets (all `vt-*` components available). Invocable as a subagent; visual-teach is invoked first to seed the workspace assets.         |
 
 `teach-base` is the frozen snapshot used here; it intentionally does not drift.
-The runnable harness is `scripts/adoption-harness.sh` (control vs treatment,
-`$HOME`-isolated) — see `docs/adoption-floor.md`.
+The scripted harness that ran it is removed; `docs/adoption-floor.md` keeps the
+results and names the last commit that holds it.
 
 ---
 

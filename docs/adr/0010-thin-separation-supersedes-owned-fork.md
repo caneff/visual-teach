@@ -32,8 +32,8 @@ Retire the owned fork (thin separation supersedes the fork model):
   `visual-teach` source). Paths reference `<this skill's base dir>/assets/...`.
   This is the one job visual-teach owns: getting the right files into `./assets/`
   before `/teach` authors lessons.
-- **`teach-base` stays** — it is the frozen A/B control and referenced by
-  `teach-course`. It is unchanged by this decision.
+- **`teach-base` stays** — it is the frozen A/B control. It is unchanged by
+  this decision.
 - **Add `upstream-patch/teach-pointer.patch`** — the one optional pointer line
   that upstream `/teach` can apply to proactively invoke visual-teach. Applying
   this patch is not required; visual-teach can always be invoked manually first.
