@@ -219,4 +219,3 @@ sandbox or multi-language runner.
 - ADR 0010 — thin separation, current distribution model (`docs/adr/0010-*`)
 - ADR 0004 — no Convert verb (`docs/adr/0004-*`)
 - `GLOSSARY.md` — glossary (visual-teach, Component, Catalog, …)
-- `docs/visual-plan-analysis.md` — the research that motivated the split

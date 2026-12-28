@@ -491,6 +491,44 @@ test.describe("mermaid labels", () => {
   });
 });
 
+const SOURCES = {
+  "a raw <T>": "flowchart LR\n A[List<T>] --> B[end]",
+  "a raw <<interface>>":
+    "classDiagram\n class Shape {\n <<interface>>\n draw()\n }",
+  "a pre wrapper": "<pre><code>flowchart LR\n A --> B</code></pre>",
+  "an HTML comment": "<!-- note -->\nflowchart LR\n A --> B",
+};
+
+test.describe("mermaid sources with markup", () => {
+  for (const [name, source] of Object.entries(SOURCES)) {
+    test(`${name} still draws`, async ({ page }, testInfo) => {
+      await loadPage(
+        page,
+        testInfo,
+        `<div class="vt-diagram"><div class="vt-mermaid">${source}</div></div>`,
+        ["assets/mermaid.js"]
+      );
+      const svg = page.locator(".vt-mermaid svg");
+      await expect(svg).toBeVisible();
+      await expect(svg).not.toContainText("Syntax error");
+    });
+  }
+});
+
+test("a change elsewhere leaves a wide diagram where the reader scrolled it", async ({
+  page,
+}, testInfo) => {
+  await loadPage(
+    page,
+    testInfo,
+    `<div class="vt-diagram" id="d"><svg width="2400" height="100"></svg></div><p id="out"></p>`
+  );
+  const diagram = page.locator("#d");
+  await diagram.evaluate((el) => (el.scrollLeft = 900));
+  await page.locator("#out").evaluate((el) => (el.textContent = "Correct"));
+  expect(await diagram.evaluate((el) => el.scrollLeft)).toBe(900);
+});
+
 test.describe("breakout on load", () => {
   const code = (id) =>
     `<div class="vt-code" id="${id}"><pre><code>${"x".repeat(45)}</code></pre></div>`;

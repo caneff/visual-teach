@@ -44,6 +44,11 @@ for (const path of PAGES) {
       if (isPrivateCopy(request.url())) copies.push(request.url());
     });
     page.on("pageerror", (error) => errors.push(error.message));
+    // A block that fails to wire is caught and only warned about.
+    page.on("console", (message) => {
+      if (message.text().startsWith("visual-teach"))
+        errors.push(message.text());
+    });
 
     await page.goto(pathToFileURL(path).href);
     await page.waitForLoadState("networkidle");

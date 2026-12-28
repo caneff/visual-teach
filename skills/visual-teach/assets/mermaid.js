@@ -220,9 +220,14 @@
     var list = Array.from(nodes);
     // mermaid.run() replaces each diagram's source with SVG, so stash it now to
     // re-render when the theme flips. Saved as HTML because render() writes it
-    // back as HTML: textContent would drop a label's <br/>.
+    // back as HTML: textContent would drop a label's <br/>. Other markup and
+    // comments are dropped, or Mermaid reads them as source.
     var sources = list.map(function (n) {
-      return n.innerHTML;
+      var copy = n.cloneNode(true);
+      copy.querySelectorAll("*:not(br)").forEach(function (el) {
+        el.replaceWith.apply(el, el.childNodes);
+      });
+      return copy.innerHTML.replace(/<!--[\s\S]*?-->/g, "");
     });
 
     function render() {

@@ -17,7 +17,8 @@ screenshot baselines (§ Visual snapshots); nothing adds those for you.
 The lesson and reference pages under `demo/adoption-demos/` link
 `skills/visual-teach/assets/` by relative path. A demo course's own `assets/`
 folder holds only the files that belong to its lessons; never copy a library
-file into it. `tests/demo-pages.spec.js` checks this in the `visual` CI check.
+file into it. `tests/demo-pages.spec.js` (the `visual` CI check) fails when a
+lesson or reference page loads a library file from such a copy.
 
 ## Agent skills
 
