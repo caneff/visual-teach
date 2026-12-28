@@ -15,11 +15,7 @@
     />
     <link
       rel="stylesheet"
-      href="../skills/visual-teach/assets/components/code/code.css"
-    />
-    <link
-      rel="stylesheet"
-      href="../skills/visual-teach/assets/components/table/table.css"
+      href="../skills/visual-teach/assets/components/checklist/checklist.css"
     />
     <link
       rel="stylesheet"
@@ -27,15 +23,7 @@
     />
     <link
       rel="stylesheet"
-      href="../skills/visual-teach/assets/components/quiz/quiz.css"
-    />
-    <link
-      rel="stylesheet"
-      href="../skills/visual-teach/assets/components/reveal/reveal.css"
-    />
-    <link
-      rel="stylesheet"
-      href="../skills/visual-teach/assets/components/checklist/checklist.css"
+      href="../skills/visual-teach/assets/components/code/code.css"
     />
     <link
       rel="stylesheet"
@@ -47,7 +35,19 @@
     />
     <link
       rel="stylesheet"
+      href="../skills/visual-teach/assets/components/quiz/quiz.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../skills/visual-teach/assets/components/reveal/reveal.css"
+    />
+    <link
+      rel="stylesheet"
       href="../skills/visual-teach/assets/components/sandbox/sandbox.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../skills/visual-teach/assets/components/table/table.css"
     />
     <link
       rel="stylesheet"
@@ -461,207 +461,52 @@
         </main>
       </div>
 
-      <!-- ─── Code ─────────────────────────────────────────────────────── -->
-      <div class="sc-component" id="component-code">
+      <!-- ─── Checklist ─────────────────────────────────────────────────────── -->
+      <div class="sc-component" id="component-checklist">
         <main>
-          <h1>Code</h1>
+          <h1>Checklist</h1>
           <p class="vt-lede">
-            Syntax-highlighted code blocks, paired I/O blocks, and inline
-            emphasis.
+            A persisted step-by-step checklist with progress bar. State is saved
+            to
+            <code>localStorage</code>.
           </p>
 
-          <h2>Python code block with copy button</h2>
-          <!-- The button shows a tick after a copy, or a cross when the browser refuses
-           the clipboard or has none. Both are announced and revert after 2s. -->
+          <h2>Example: Set up a local dev environment</h2>
 
-          <div class="vt-code">
-            <div class="vt-code-head">
-              <span>fibonacci.py</span>
-              <button class="vt-code-copy" type="button"></button>
-            </div>
-            <pre><code class="language-python">def fibonacci(n):
-    """Return the nth Fibonacci number."""
-    if n <= 1:
-        return n
-    a, b = 0, 1
-    for _ in range(2, n + 1):
-        a, b = b, a + b
-    return b
-
-# Print first 10 Fibonacci numbers
-for i in range(10):
-    print(f"fib({i}) = {fibonacci(i)}")</code></pre>
-          </div>
-
-          <h2>Input → Output pair</h2>
-
-          <div class="vt-io">
-            <div class="vt-io-input">
-              <div class="vt-io-head">
-                <span>Input</span>
-                <button class="vt-code-copy" type="button"></button>
+          <ul class="vt-checklist" data-key="demo">
+            <li>
+              <input type="checkbox" />
+              <div>
+                <span class="vt-step-title">Install Node.js</span>
+                <span class="vt-step-body"
+                  >Download the LTS release from
+                  <a href="https://nodejs.org">nodejs.org</a> and run the
+                  installer. Verify with <code>node -v</code>.</span
+                >
               </div>
-              <pre><code class="language-python">numbers = [3, 1, 4, 1, 5, 9, 2, 6]
-result = sorted(numbers)
-print(result)</code></pre>
-            </div>
-            <div class="vt-io-output">
-              <div class="vt-io-head">
-                <span>Output</span>
+            </li>
+            <li>
+              <input type="checkbox" />
+              <div>
+                <span class="vt-step-title">Clone the repository</span>
+                <span class="vt-step-body"
+                  >Run
+                  <code>git clone https://github.com/example/repo.git</code> and
+                  <code>cd</code> into the project directory.</span
+                >
               </div>
-              <pre><code>[1, 1, 2, 3, 4, 5, 6, 9]</code></pre>
-            </div>
-          </div>
-
-          <h2>Inline emphasis with <code>vt-pcode</code></h2>
-
-          <p>
-            Use <code class="vt-pcode">vt-pcode</code> for inline code that
-            deserves accent-level emphasis — for example, a key concept like
-            <code class="vt-pcode">list comprehension</code> or a primary API
-            name like <code class="vt-pcode">sorted()</code>. Regular inline
-            <code>code</code> stays muted by comparison.
-          </p>
-        </main>
-      </div>
-
-      <!-- ─── Table ─────────────────────────────────────────────────────── -->
-      <div class="sc-component" id="component-table">
-        <main>
-          <h1>Table</h1>
-          <p class="vt-lede">
-            Comparison matrices, key/value references, and compact zebra tables
-            — all responsive and themeable.
-          </p>
-
-          <h2>Comparison matrix</h2>
-
-          <div class="vt-table-wrap">
-            <table class="vt-table">
-              <colgroup>
-                <col />
-                <col />
-                <col class="vt-col-pick" />
-                <col />
-              </colgroup>
-              <thead>
-                <tr>
-                  <th>Feature</th>
-                  <th>Option A</th>
-                  <th class="vt-th-pick">
-                    <span class="vt-pick-badge">Recommended</span>Option B
-                  </th>
-                  <th>Option C</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Dark mode</th>
-                  <td class="vt-ok"></td>
-                  <td class="vt-ok"></td>
-                  <td class="vt-no"></td>
-                </tr>
-                <tr>
-                  <th scope="row">Accessibility</th>
-                  <td class="vt-partial">
-                    <span class="note">Needs review</span>
-                  </td>
-                  <td class="vt-ok"></td>
-                  <td class="vt-partial">
-                    <span class="note">Partial ARIA</span>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Responsive</th>
-                  <td class="vt-no"></td>
-                  <td class="vt-ok"></td>
-                  <td class="vt-ok"></td>
-                </tr>
-                <tr class="vt-row-key">
-                  <th scope="row">Bundle size</th>
-                  <td>48 KB</td>
-                  <td>12 KB</td>
-                  <td>31 KB</td>
-                </tr>
-                <tr>
-                  <th scope="row">Tree-shaking</th>
-                  <td class="vt-no"></td>
-                  <td class="vt-ok"></td>
-                  <td class="vt-partial"><span class="note">Partial</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h2>Key / value reference</h2>
-
-          <table class="vt-kv">
-            <tbody>
-              <tr>
-                <th scope="row">Method</th>
-                <td>POST</td>
-              </tr>
-              <tr>
-                <th scope="row">Endpoint</th>
-                <td><code>/v1/messages</code></td>
-              </tr>
-              <tr>
-                <th scope="row">Auth</th>
-                <td>Bearer token via <code>Authorization</code> header</td>
-              </tr>
-              <tr>
-                <th scope="row">Rate limit</th>
-                <td>1 000 requests / minute per project</td>
-              </tr>
-              <tr>
-                <th scope="row">Max tokens</th>
-                <td>200 000 input · 8 192 output</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h2>Compact + zebra table</h2>
-
-          <div class="vt-table-wrap">
-            <table class="vt-table compact">
-              <thead>
-                <tr>
-                  <th>Status code</th>
-                  <th>Meaning</th>
-                  <th>Retryable</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>200</td>
-                  <td>OK</td>
-                  <td class="vt-ok"></td>
-                </tr>
-                <tr>
-                  <td>400</td>
-                  <td>Bad request</td>
-                  <td class="vt-no"></td>
-                </tr>
-                <tr>
-                  <td>429</td>
-                  <td>Rate limit exceeded</td>
-                  <td class="vt-ok"></td>
-                </tr>
-                <tr>
-                  <td>500</td>
-                  <td>Internal server error</td>
-                  <td class="vt-partial">
-                    <span class="note">With backoff</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>529</td>
-                  <td>Overloaded</td>
-                  <td class="vt-ok"></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+            </li>
+            <li>
+              <input type="checkbox" />
+              <div>
+                <span class="vt-step-title">Install dependencies</span>
+                <span class="vt-step-body"
+                  >Run <code>npm install</code> to fetch all packages listed in
+                  <code>package.json</code>.</span
+                >
+              </div>
+            </li>
+          </ul>
         </main>
       </div>
 
@@ -752,166 +597,67 @@ print(result)</code></pre>
         </main>
       </div>
 
-      <!-- ─── Quiz ─────────────────────────────────────────────────────── -->
-      <div class="sc-component" id="component-quiz">
+      <!-- ─── Code ─────────────────────────────────────────────────────── -->
+      <div class="sc-component" id="component-code">
         <main>
-          <h1>Quiz</h1>
+          <h1>Code</h1>
           <p class="vt-lede">
-            Interactive single-answer and multi-select quiz blocks.
+            Syntax-highlighted code blocks, paired I/O blocks, and inline
+            emphasis.
           </p>
 
-          <div aria-live="polite" class="vt-quiz-live"></div>
+          <h2>Python code block with copy button</h2>
+          <!-- The button shows a tick after a copy, or a cross when the browser refuses
+           the clipboard or has none. Both are announced and revert after 2s. -->
 
-          <h2>Single-answer quiz</h2>
+          <div class="vt-code">
+            <div class="vt-code-head">
+              <span>fibonacci.py</span>
+              <button class="vt-code-copy" type="button"></button>
+            </div>
+            <pre><code class="language-python">def fibonacci(n):
+    """Return the nth Fibonacci number."""
+    if n <= 1:
+        return n
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b
+
+# Print first 10 Fibonacci numbers
+for i in range(10):
+    print(f"fib({i}) = {fibonacci(i)}")</code></pre>
+          </div>
+
+          <h2>Input → Output pair</h2>
+
+          <div class="vt-io">
+            <div class="vt-io-input">
+              <div class="vt-io-head">
+                <span>Input</span>
+                <button class="vt-code-copy" type="button"></button>
+              </div>
+              <pre><code class="language-python">numbers = [3, 1, 4, 1, 5, 9, 2, 6]
+result = sorted(numbers)
+print(result)</code></pre>
+            </div>
+            <div class="vt-io-output">
+              <div class="vt-io-head">
+                <span>Output</span>
+              </div>
+              <pre><code>[1, 1, 2, 3, 4, 5, 6, 9]</code></pre>
+            </div>
+          </div>
+
+          <h2>Inline emphasis with <code>vt-pcode</code></h2>
+
           <p>
-            Pick one correct answer. Wrong picks show per-option feedback
-            without locking; you keep trying until you get it right.
+            Use <code class="vt-pcode">vt-pcode</code> for inline code that
+            deserves accent-level emphasis — for example, a key concept like
+            <code class="vt-pcode">list comprehension</code> or a primary API
+            name like <code class="vt-pcode">sorted()</code>. Regular inline
+            <code>code</code> stays muted by comparison.
           </p>
-
-          <div class="vt-quiz" data-answer="1">
-            <p class="q">
-              Which CSS property controls the space between flex items?
-            </p>
-            <button class="opt">margin</button>
-            <button class="opt">gap</button>
-            <button class="opt">padding</button>
-            <button class="opt">spacing</button>
-
-            <template class="why-good">
-              <strong>gap</strong> is the correct property. It sets the space
-              between flex (and grid) items directly on the container.
-            </template>
-            <template class="why-bad">Not quite — try again.</template>
-            <template data-opt="0">
-              <strong>margin</strong> can push items apart, but it adds space
-              outside the item on all sides and isn't the idiomatic flexbox
-              approach.
-            </template>
-            <template data-opt="2">
-              <strong>padding</strong> adds space inside the element, not
-              between sibling items.
-            </template>
-            <template data-opt="3">
-              <strong>spacing</strong> isn't a CSS property — it's not valid
-              here.
-            </template>
-
-            <div class="feedback"></div>
-            <div aria-live="polite" class="vt-quiz-live"></div>
-          </div>
-
-          <h2>Multi-select quiz</h2>
-          <p>Select all correct answers, then click "Check answer".</p>
-
-          <div class="vt-quiz" data-answer="0,2" data-multi>
-            <p class="q">
-              Which of the following are valid CSS length units? (Select all
-              that apply.)
-            </p>
-            <button class="opt">rem</button>
-            <button class="opt">px-ratio</button>
-            <button class="opt">vw</button>
-            <button class="opt">screen-percent</button>
-
-            <template class="why-good">
-              <strong>rem</strong> (root em) and <strong>vw</strong> (viewport
-              width) are both valid CSS length units.
-            </template>
-            <template class="why-bad">
-              Not all your selections are correct. <strong>px-ratio</strong> and
-              <strong>screen-percent</strong> are not real CSS units.
-            </template>
-
-            <div class="feedback"></div>
-            <div aria-live="polite" class="vt-quiz-live"></div>
-          </div>
-        </main>
-      </div>
-
-      <!-- ─── Reveal ─────────────────────────────────────────────────────── -->
-      <div class="sc-component" id="component-reveal">
-        <main>
-          <h1>Reveal</h1>
-          <p class="vt-lede">
-            Free-recall prompts that hide their answer until clicked. Built on
-            native
-            <code>&lt;details&gt;</code> — no JS. Use for active recall, where
-            the learner produces the answer from memory, then checks it; reach
-            for quiz instead when you want checked recognition from fixed
-            options.
-          </p>
-
-          <p class="vt-reveal-hint">
-            Retrieval is what makes it stick — try each before revealing.
-          </p>
-
-          <details class="vt-reveal">
-            <summary>
-              What two parents does a merge commit have, and why?
-            </summary>
-            <div class="answer">
-              The tip of each branch being merged. The merge commit records both
-              histories converging, so it points back at both.
-            </div>
-          </details>
-
-          <details class="vt-reveal">
-            <summary>Why do rebased commits get new hashes?</summary>
-            <div class="answer">
-              A hash is derived from the commit's content
-              <strong>plus its parent</strong>. Replay gives each commit a new
-              parent, so it's a new commit with a new hash.
-            </div>
-          </details>
-        </main>
-      </div>
-
-      <!-- ─── Checklist ─────────────────────────────────────────────────────── -->
-      <div class="sc-component" id="component-checklist">
-        <main>
-          <h1>Checklist</h1>
-          <p class="vt-lede">
-            A persisted step-by-step checklist with progress bar. State is saved
-            to
-            <code>localStorage</code>.
-          </p>
-
-          <h2>Example: Set up a local dev environment</h2>
-
-          <ul class="vt-checklist" data-key="demo">
-            <li>
-              <input type="checkbox" />
-              <div>
-                <span class="vt-step-title">Install Node.js</span>
-                <span class="vt-step-body"
-                  >Download the LTS release from
-                  <a href="https://nodejs.org">nodejs.org</a> and run the
-                  installer. Verify with <code>node -v</code>.</span
-                >
-              </div>
-            </li>
-            <li>
-              <input type="checkbox" />
-              <div>
-                <span class="vt-step-title">Clone the repository</span>
-                <span class="vt-step-body"
-                  >Run
-                  <code>git clone https://github.com/example/repo.git</code> and
-                  <code>cd</code> into the project directory.</span
-                >
-              </div>
-            </li>
-            <li>
-              <input type="checkbox" />
-              <div>
-                <span class="vt-step-title">Install dependencies</span>
-                <span class="vt-step-body"
-                  >Run <code>npm install</code> to fetch all packages listed in
-                  <code>package.json</code>.</span
-                >
-              </div>
-            </li>
-          </ul>
         </main>
       </div>
 
@@ -1093,6 +839,120 @@ print(result)</code></pre>
         </main>
       </div>
 
+      <!-- ─── Quiz ─────────────────────────────────────────────────────── -->
+      <div class="sc-component" id="component-quiz">
+        <main>
+          <h1>Quiz</h1>
+          <p class="vt-lede">
+            Interactive single-answer and multi-select quiz blocks.
+          </p>
+
+          <div aria-live="polite" class="vt-quiz-live"></div>
+
+          <h2>Single-answer quiz</h2>
+          <p>
+            Pick one correct answer. Wrong picks show per-option feedback
+            without locking; you keep trying until you get it right.
+          </p>
+
+          <div class="vt-quiz" data-answer="1">
+            <p class="q">
+              Which CSS property controls the space between flex items?
+            </p>
+            <button class="opt">margin</button>
+            <button class="opt">gap</button>
+            <button class="opt">padding</button>
+            <button class="opt">spacing</button>
+
+            <template class="why-good">
+              <strong>gap</strong> is the correct property. It sets the space
+              between flex (and grid) items directly on the container.
+            </template>
+            <template class="why-bad">Not quite — try again.</template>
+            <template data-opt="0">
+              <strong>margin</strong> can push items apart, but it adds space
+              outside the item on all sides and isn't the idiomatic flexbox
+              approach.
+            </template>
+            <template data-opt="2">
+              <strong>padding</strong> adds space inside the element, not
+              between sibling items.
+            </template>
+            <template data-opt="3">
+              <strong>spacing</strong> isn't a CSS property — it's not valid
+              here.
+            </template>
+
+            <div class="feedback"></div>
+            <div aria-live="polite" class="vt-quiz-live"></div>
+          </div>
+
+          <h2>Multi-select quiz</h2>
+          <p>Select all correct answers, then click "Check answer".</p>
+
+          <div class="vt-quiz" data-answer="0,2" data-multi>
+            <p class="q">
+              Which of the following are valid CSS length units? (Select all
+              that apply.)
+            </p>
+            <button class="opt">rem</button>
+            <button class="opt">px-ratio</button>
+            <button class="opt">vw</button>
+            <button class="opt">screen-percent</button>
+
+            <template class="why-good">
+              <strong>rem</strong> (root em) and <strong>vw</strong> (viewport
+              width) are both valid CSS length units.
+            </template>
+            <template class="why-bad">
+              Not all your selections are correct. <strong>px-ratio</strong> and
+              <strong>screen-percent</strong> are not real CSS units.
+            </template>
+
+            <div class="feedback"></div>
+            <div aria-live="polite" class="vt-quiz-live"></div>
+          </div>
+        </main>
+      </div>
+
+      <!-- ─── Reveal ─────────────────────────────────────────────────────── -->
+      <div class="sc-component" id="component-reveal">
+        <main>
+          <h1>Reveal</h1>
+          <p class="vt-lede">
+            Free-recall prompts that hide their answer until clicked. Built on
+            native
+            <code>&lt;details&gt;</code> — no JS. Use for active recall, where
+            the learner produces the answer from memory, then checks it; reach
+            for quiz instead when you want checked recognition from fixed
+            options.
+          </p>
+
+          <p class="vt-reveal-hint">
+            Retrieval is what makes it stick — try each before revealing.
+          </p>
+
+          <details class="vt-reveal">
+            <summary>
+              What two parents does a merge commit have, and why?
+            </summary>
+            <div class="answer">
+              The tip of each branch being merged. The merge commit records both
+              histories converging, so it points back at both.
+            </div>
+          </details>
+
+          <details class="vt-reveal">
+            <summary>Why do rebased commits get new hashes?</summary>
+            <div class="answer">
+              A hash is derived from the commit's content
+              <strong>plus its parent</strong>. Replay gives each commit a new
+              parent, so it's a new commit with a new hash.
+            </div>
+          </details>
+        </main>
+      </div>
+
       <!-- ─── Sandbox ─────────────────────────────────────────────────────── -->
       <div class="sc-component" id="component-sandbox">
         <main>
@@ -1165,6 +1025,146 @@ print(result)</code></pre>
         </main>
       </div>
 
+      <!-- ─── Table ─────────────────────────────────────────────────────── -->
+      <div class="sc-component" id="component-table">
+        <main>
+          <h1>Table</h1>
+          <p class="vt-lede">
+            Comparison matrices, key/value references, and compact zebra tables
+            — all responsive and themeable.
+          </p>
+
+          <h2>Comparison matrix</h2>
+
+          <div class="vt-table-wrap">
+            <table class="vt-table">
+              <colgroup>
+                <col />
+                <col />
+                <col class="vt-col-pick" />
+                <col />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Option A</th>
+                  <th class="vt-th-pick">
+                    <span class="vt-pick-badge">Recommended</span>Option B
+                  </th>
+                  <th>Option C</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Dark mode</th>
+                  <td class="vt-ok"></td>
+                  <td class="vt-ok"></td>
+                  <td class="vt-no"></td>
+                </tr>
+                <tr>
+                  <th scope="row">Accessibility</th>
+                  <td class="vt-partial">
+                    <span class="note">Needs review</span>
+                  </td>
+                  <td class="vt-ok"></td>
+                  <td class="vt-partial">
+                    <span class="note">Partial ARIA</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Responsive</th>
+                  <td class="vt-no"></td>
+                  <td class="vt-ok"></td>
+                  <td class="vt-ok"></td>
+                </tr>
+                <tr class="vt-row-key">
+                  <th scope="row">Bundle size</th>
+                  <td>48 KB</td>
+                  <td>12 KB</td>
+                  <td>31 KB</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tree-shaking</th>
+                  <td class="vt-no"></td>
+                  <td class="vt-ok"></td>
+                  <td class="vt-partial"><span class="note">Partial</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Key / value reference</h2>
+
+          <table class="vt-kv">
+            <tbody>
+              <tr>
+                <th scope="row">Method</th>
+                <td>POST</td>
+              </tr>
+              <tr>
+                <th scope="row">Endpoint</th>
+                <td><code>/v1/messages</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Auth</th>
+                <td>Bearer token via <code>Authorization</code> header</td>
+              </tr>
+              <tr>
+                <th scope="row">Rate limit</th>
+                <td>1 000 requests / minute per project</td>
+              </tr>
+              <tr>
+                <th scope="row">Max tokens</th>
+                <td>200 000 input · 8 192 output</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>Compact + zebra table</h2>
+
+          <div class="vt-table-wrap">
+            <table class="vt-table compact">
+              <thead>
+                <tr>
+                  <th>Status code</th>
+                  <th>Meaning</th>
+                  <th>Retryable</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>200</td>
+                  <td>OK</td>
+                  <td class="vt-ok"></td>
+                </tr>
+                <tr>
+                  <td>400</td>
+                  <td>Bad request</td>
+                  <td class="vt-no"></td>
+                </tr>
+                <tr>
+                  <td>429</td>
+                  <td>Rate limit exceeded</td>
+                  <td class="vt-ok"></td>
+                </tr>
+                <tr>
+                  <td>500</td>
+                  <td>Internal server error</td>
+                  <td class="vt-partial">
+                    <span class="note">With backoff</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>529</td>
+                  <td>Overloaded</td>
+                  <td class="vt-ok"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+
       <!-- ─── Teacher box ─────────────────────────────────────────────────────── -->
       <div class="sc-component" id="component-teacher-box">
         <main>
@@ -1220,11 +1220,11 @@ print(result)</code></pre>
     <script src="../skills/visual-teach/assets/prism/prism-javascript.min.js"></script>
     <script src="../skills/visual-teach/assets/prism/prism-python.min.js"></script>
     <script src="../skills/visual-teach/assets/base/base.js"></script>
-    <script src="../skills/visual-teach/assets/components/quiz/quiz.js"></script>
     <script src="../skills/visual-teach/assets/components/checklist/checklist.js"></script>
     <script src="../skills/visual-teach/assets/components/code/code.js"></script>
     <script src="../skills/visual-teach/assets/components/diagram/diagram.js"></script>
     <script src="../skills/visual-teach/assets/components/math/math.js"></script>
+    <script src="../skills/visual-teach/assets/components/quiz/quiz.js"></script>
     <script src="../skills/visual-teach/assets/components/sandbox/sandbox.js"></script>
     <script src="../skills/visual-teach/assets/mermaid.js"></script>
   </body>
