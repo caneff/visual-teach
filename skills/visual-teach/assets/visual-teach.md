@@ -38,9 +38,9 @@ inert.
 > error unless you inspect the console.
 
 > **Heavy deps:** after copy-all seeding, `./assets/` includes `katex/`, `prism/`,
-> and `mermaid.js`. If none of your lessons use those components (`math`, `code`,
-> `diagram`), you may delete those subdirectories/files — they are unreferenced
-> unless explicitly linked.
+> `mermaid.js` and the 3.5 MB `mermaid.min.js` it loads. If none of your lessons use
+> those components (`math`, `code`, `diagram`), you may delete those
+> subdirectories/files — they are unreferenced unless explicitly linked.
 
 ## Page shell
 
@@ -143,6 +143,7 @@ and up-next line are in § Opt-in shell blocks.
 | reveal      | free-recall prompt with a click-to-reveal answer (active recall, self-graded — vs quiz's recognition)                                                                                                                                                                    | [components/reveal/demo.html](components/reveal/demo.html)           |
 | checklist   | a step-by-step procedure with persisted progress                                                                                                                                                                                                                         | [components/checklist/demo.html](components/checklist/demo.html)     |
 | diagram     | visualizing structure, flow, comparisons, or abstract concepts                                                                                                                                                                                                           | [components/diagram/demo.html](components/diagram/demo.html)         |
+| vt-mermaid  | a computed graph (sequence, state, ER) that the diagram blocks cannot draw; link `../assets/mermaid.js`                                                                                                                                                                  | [§ Mermaid diagrams](#mermaid-diagrams)                              |
 | bpmn        | the lesson explains who-hands-what-to-whom across actors (request lifecycles, auth flows, producer/queue/consumer, CI pipelines, branch-with-consequences) — not for single-actor pipelines (diagram's vt-flow), state machines (mermaid state), or >5 lanes / >12 nodes | [components/bpmn/demo.html](components/bpmn/demo.html)               |
 | math        | equations, formulas, or symbolic notation (KaTeX)                                                                                                                                                                                                                        | [components/math/demo.html](components/math/demo.html)               |
 | sandbox     | the win is to **produce or manipulate** something live — type a regex, enter a value, see an instant result (free-input tester)                                                                                                                                          | [components/sandbox/demo.html](components/sandbox/demo.html)         |
