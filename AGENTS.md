@@ -11,6 +11,13 @@ pre-commit hook runs it automatically and stages the result, so the committed
 showcase is always fresh. When you add a new component, adding its
 `demo.html` is the only sync step required — the machine does the rest.
 
+## Demo courses use the one library
+
+The lesson and reference pages under `demo/adoption-demos/` link
+`skills/visual-teach/assets/` by relative path. A demo course's own `assets/`
+folder holds only the files that belong to its lessons; never copy a library
+file into it. `tests/demo-pages.spec.js` checks this in the `visual` CI check.
+
 ## Agent skills
 
 ### Issue tracker
