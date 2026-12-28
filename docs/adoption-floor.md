@@ -7,6 +7,12 @@ unprompted authoring run discovers and invokes the component library.
 
 **Date:** 2026-06-25 · **Model:** opus (the model real users run)
 
+> **The study is finished and its tools are removed** (#273):
+> `scripts/adoption-harness.sh`, `scripts/adoption-candidates/` and the
+> `.claude/skills/teach-course/` course maker. The last commit on `main` that
+> holds them is `d415927`, so read one with `git show d415927:<path>`. The text
+> below describes them as they were.
+
 ## Method
 
 Each (arm × subject) cell runs as a fresh, isolated headless `claude -p`
@@ -211,7 +217,8 @@ the fallback if description length ever needs trimming.
 frontmatter's `description` + `when_to_use` were folded into the single
 `floor-composes` `description` blob (the exact text validated above; the body was
 already byte-identical). The candidate files in `scripts/adoption-candidates/`
-are retained for reproducibility.
+were kept at the time and are now removed (see the
+note at the top).
 
 **Later (#259):** the description was since narrowed to `/teach` lessons and
 audit reports in `caneff/agent-skills` and ported back, so the live text is no
