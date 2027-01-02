@@ -3,6 +3,4 @@
 skills/visual-teach/assets/mermaid.min.js
 skills/visual-teach/assets/katex/
 skills/visual-teach/assets/prism/
-demo/adoption-demos/*/visual-teach/assets/katex/*
-demo/adoption-demos/*/visual-teach/assets/prism/*
 tests/visual-snapshots/

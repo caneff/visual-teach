@@ -12,7 +12,7 @@ const JS_SRC = readFileSync(
 
 function setup(html) {
   document.body.innerHTML = html;
-  new Function(JS_SRC.replace(/^export\s+/gm, ""))();
+  new Function(JS_SRC)();
 }
 
 beforeEach(() => {
@@ -148,5 +148,19 @@ describe("initKatex — error resilience", () => {
     };
     setup('<div class="vt-math">\\broken{</div>');
     expect(document.querySelector(".vt-math").textContent).toBe("\\broken{");
+  });
+});
+
+describe("initKatex — a KaTeX file is missing", () => {
+  it("names the file in the console", () => {
+    document.head.innerHTML = "";
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    setup('<div class="vt-math">\\gamma</div>');
+    document
+      .querySelector('script[src$="katex.min.js"]')
+      .dispatchEvent(new Event("error"));
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringMatching(/could not load .*katex\/katex\.min\.js$/)
+    );
   });
 });

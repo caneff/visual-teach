@@ -2,8 +2,8 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { jsComponents } from "../scripts/components.js";
 
-const COMPONENTS = ["checklist", "code", "diagram", "math", "quiz", "sandbox"];
 const source = (name) =>
   readFileSync(
     resolve(
@@ -46,7 +46,7 @@ describe.each([
   ["no base.js", undefined],
   ["an older base.js", { init() {} }],
 ])("a component loaded with %s", (_, base) => {
-  it.each(COMPONENTS)("%s warns and does not throw", (name) => {
+  it.each(jsComponents)("%s warns and does not throw", (name) => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const vtBase = window.vtBase;
     window.vtBase = base;

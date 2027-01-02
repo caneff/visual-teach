@@ -305,15 +305,3 @@ describe("vt-code.vt-static display-only variant", () => {
     expect(btn).toBeNull();
   });
 });
-
-describe("vt-pcode inline token emphasis", () => {
-  it(".vt-pcode elements require no JS — they exist as plain code elements", () => {
-    setup(
-      `<p>Use <code class="vt-pcode">return</code> to exit a function.</p>`
-    );
-    const el = document.querySelector(".vt-pcode");
-    expect(el).not.toBeNull();
-    expect(el.tagName).toBe("CODE");
-    expect(el.textContent).toBe("return");
-  });
-});

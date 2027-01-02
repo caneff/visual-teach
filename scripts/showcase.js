@@ -1,46 +1,23 @@
-// Showcase generator: globs skills/visual-teach/assets/components/*/demo.html, splices bodies into
-// one base-linked page, writes demo/showcase.html. Fails if any component lacks a demo.
+// Showcase generator: splices every component's demo.html body into one
+// base-linked page, writes demo/showcase.html. Fails if any component lacks a demo.
 // Usage: node scripts/showcase.js
-import { readFileSync, writeFileSync, readdirSync, existsSync } from "fs";
+import { readFileSync, writeFileSync, existsSync } from "fs";
 import { resolve, join } from "path";
 import { fileURLToPath } from "url";
+import { components, componentsDir, jsComponents } from "./components.js";
 
 const root = resolve(fileURLToPath(import.meta.url), "../..");
-const componentsDir = join(root, "skills/visual-teach/assets", "components");
 const outPath = join(root, "demo", "showcase.html");
 
-// Every component that must have a demo — assertion fails if any is missing.
-const REQUIRED = [
-  "bpmn",
-  "callout",
-  "code",
-  "table",
-  "chip",
-  "quiz",
-  "reveal",
-  "checklist",
-  "diagram",
-  "math",
-  "sandbox",
-  "teacher-box",
-];
-
-// Discover all component dirs (alphabetical, stable order).
-const found = readdirSync(componentsDir).filter((d) =>
-  existsSync(join(componentsDir, d, "demo.html"))
+const missing = components.filter(
+  (name) => !existsSync(join(componentsDir, name, "demo.html"))
 );
-
-// Assert every required component has a demo.
-const missing = REQUIRED.filter((name) => !found.includes(name));
 if (missing.length) {
   console.error(
     `showcase: missing demo.html in components: ${missing.join(", ")}`
   );
   process.exit(1);
 }
-
-// Use REQUIRED order so the showcase page is stable regardless of filesystem order.
-const components = REQUIRED.filter((name) => found.includes(name));
 
 // Extract <style> blocks from <head> (demo-specific styles like .demo-row).
 function extractHeadStyles(html) {
@@ -73,15 +50,6 @@ const componentCssLinks = components
   )
   .join("\n");
 
-// Interactive components that ship their own JS.
-const jsComponents = [
-  "quiz",
-  "checklist",
-  "code",
-  "diagram",
-  "math",
-  "sandbox",
-];
 const prismScripts = [
   "../skills/visual-teach/assets/prism/prism-core.min.js",
   "../skills/visual-teach/assets/prism/prism-markup.min.js",

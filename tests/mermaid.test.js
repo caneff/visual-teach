@@ -23,9 +23,9 @@ afterEach(() => {
 });
 
 function makeDoc(mermaidCount = 0) {
-  const nodes = Array.from({ length: mermaidCount }, () => ({
-    tagName: "div",
-  }));
+  const nodes = Array.from({ length: mermaidCount }, () =>
+    document.createElement("div")
+  );
   const scripts = [];
   return {
     querySelectorAll(sel) {

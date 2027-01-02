@@ -5,11 +5,20 @@ spec, `GLOSSARY.md` for the glossary, and `docs/adr/` for decisions.
 
 ## Component catalog is machine-enforced
 
-`npm run showcase` globs `skills/visual-teach/assets/components/*/demo.html` and asserts every
-registered component has a demo before writing `demo/showcase.html`. The
-pre-commit hook runs it automatically and stages the result, so the committed
-showcase is always fresh. When you add a new component, adding its
-`demo.html` is the only sync step required — the machine does the rest.
+The folders under `skills/visual-teach/assets/components/` are the only list of
+components: `scripts/components.js` reads them for `npm run showcase` and the
+tests. `npm run showcase` fails on a folder with no `demo.html`, and the
+pre-commit hook runs it and stages `demo/showcase.html`. A new component also
+needs a row in the Catalog (`skills/visual-teach/assets/visual-teach.md`) and
+screenshot baselines (§ Visual snapshots); nothing adds those for you.
+
+## Demo courses use the one library
+
+The lesson and reference pages under `demo/adoption-demos/` link
+`skills/visual-teach/assets/` by relative path. A demo course's own `assets/`
+folder holds only the files that belong to its lessons; never copy a library
+file into it. `tests/demo-pages.spec.js` (the `visual` CI check) fails when a
+lesson or reference page loads a library file from such a copy.
 
 ## Agent skills
 

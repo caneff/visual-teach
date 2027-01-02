@@ -1,30 +1,22 @@
 import { test, expect } from "@playwright/test";
 import { dirname, resolve } from "path";
 import { fileURLToPath } from "url";
+import { components } from "../scripts/components.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "../skills/visual-teach");
 
+// reveal is shorter than the 720px viewport, so a styling change never moves the
+// image height: losing reveal.css differs by ~0.5% of pixels, under the default.
+const OVERRIDES = { reveal: { maxDiffPixelRatio: 0.001 } };
+
 const PAGES = [
   { name: "base", path: "assets/base/demo.html" },
-  { name: "bpmn", path: "assets/components/bpmn/demo.html" },
-  { name: "callout", path: "assets/components/callout/demo.html" },
-  { name: "checklist", path: "assets/components/checklist/demo.html" },
-  { name: "chip", path: "assets/components/chip/demo.html" },
-  { name: "code", path: "assets/components/code/demo.html" },
-  { name: "diagram", path: "assets/components/diagram/demo.html" },
-  { name: "math", path: "assets/components/math/demo.html" },
-  { name: "quiz", path: "assets/components/quiz/demo.html" },
-  // Shorter than the 720px viewport, so a styling change never moves the image
-  // height: losing reveal.css differs by ~0.5% of pixels, under the default.
-  {
-    name: "reveal",
-    path: "assets/components/reveal/demo.html",
-    maxDiffPixelRatio: 0.001,
-  },
-  { name: "sandbox", path: "assets/components/sandbox/demo.html" },
-  { name: "table", path: "assets/components/table/demo.html" },
-  { name: "teacher-box", path: "assets/components/teacher-box/demo.html" },
+  ...components.map((name) => ({
+    name,
+    path: `assets/components/${name}/demo.html`,
+    ...OVERRIDES[name],
+  })),
 ];
 
 const WIDTH = 1280;
